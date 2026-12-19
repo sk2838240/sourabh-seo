@@ -137,7 +137,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
         id: `done-${Date.now()}`,
         sender: 'bot',
         text: res.ok
-          ? `Thank you, ${finalLead.name}! 🎉 Your business & contact summary has been prepared and sent via FormSubmit.`
+          ? `Thank you, ${finalLead.name}! 🎉 Your business & contact summary has been prepared and sent to Sourabh.`
           : `Oops! ${res.message}`,
       },
     ]);
@@ -221,7 +221,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
               </div>
               <div>
                 <h3 className="font-display font-bold text-sm leading-tight">Sourabh’s SEO Assistant</h3>
-                <p className="text-[11px] text-white/75">Quick business intake · Sends via FormSubmit</p>
+                <p className="text-[11px] text-white/75">Quick business intake · Sent to Sourabh&apos;s inbox</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -341,7 +341,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
                   className="mt-2 w-full py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  {sending ? 'Sending via FormSubmit...' : 'Send to Sourabh by Email'}
+                  {sending ? 'Sending...' : 'Send to Sourabh by Email'}
                 </button>
               </div>
             )}

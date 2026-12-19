@@ -68,7 +68,7 @@ export function ContactPage() {
             Let’s have a calm, honest chat about your SEO
           </h1>
           <p className="text-stone mt-4 text-base">
-            All contact details below are editable placeholders. Update them anytime inside the Admin Panel with your real Delhi phone, email, and FormSubmit inbox.
+            All contact details below are managed from the Admin Panel. Pick the channel that suits you best.
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export function ContactPage() {
           >
             <h2 className="font-display font-bold text-2xl text-forest mb-2">Send a Message</h2>
             <p className="text-sm text-stone mb-6">
-              Delivered straight to email via <span className="font-semibold text-forest">FormSubmit</span>.
+              Delivered straight to <span className="font-semibold text-forest">Sourabh&apos;s inbox</span>.
             </p>
 
             {status && (
@@ -259,7 +259,7 @@ export function ContactPage() {
                 className="w-full sm:w-auto px-8 py-3.5 rounded-full clay-btn-primary text-white text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <Send className="w-4 h-4" />
-                {sending ? 'Sending via FormSubmit...' : 'Send Message'}
+                {sending ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </motion.div>

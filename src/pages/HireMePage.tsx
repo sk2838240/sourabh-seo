@@ -187,7 +187,7 @@ export function HireMePage() {
               Tell me about your website & goals
             </h2>
             <p className="text-sm text-stone mt-1">
-              Submits directly to email using FormSubmit. I’ll review your site and reply thoughtfully.
+              Submits directly to Sourabh&apos;s email. I’ll review your site and reply thoughtfully.
             </p>
           </div>
 

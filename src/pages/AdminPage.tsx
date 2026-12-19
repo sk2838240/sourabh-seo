@@ -41,9 +41,11 @@ import {
   fetchFormSubmitSubmissions,
   getLeadStatuses,
   getStoredFormSubmitApiKey,
+  getStoredWeb3FormsKey,
   requestFormSubmitApiKey,
   setLeadStatus,
   storeFormSubmitApiKey,
+  storeWeb3FormsKey,
 } from '../lib/formSubmit';
 import { livePosts } from '../lib/posts';
 import { stripHtml } from '../lib/sanitizeHtml';
@@ -567,6 +569,7 @@ function AdminPanel() {
   const [editingBlogId, setEditingBlogId] = useState<string | null>(data.blogs[0]?.id ?? null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [apiKey, setApiKey] = useState(getStoredFormSubmitApiKey);
+  const [web3Key, setWeb3Key] = useState(getStoredWeb3FormsKey);
   const [leads, setLeads] = useState<FormSubmitSubmission[] | null>(null);
   const [leadsLoading, setLeadsLoading] = useState(false);
   const [leadsStatus, setLeadsStatus] = useState<string | null>(null);
@@ -710,6 +713,16 @@ function AdminPanel() {
   const handleSaveApiKey = () => {
     storeFormSubmitApiKey(apiKey);
     setLeadsStatus('API key saved on this device.');
+    setLeadsError(null);
+  };
+
+  const handleSaveWeb3Key = () => {
+    storeWeb3FormsKey(web3Key);
+    setLeadsStatus(
+      web3Key.trim()
+        ? 'Web3Forms key saved. New leads will be delivered through Web3Forms first.'
+        : 'Web3Forms key cleared.'
+    );
     setLeadsError(null);
   };
 
@@ -2130,11 +2143,12 @@ function AdminPanel() {
         {tab === 'leads' && (
           <div className="space-y-6">
             <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
-              <h2 className="font-display font-bold text-xl text-forest">Connect FormSubmit Leads</h2>
+              <h2 className="font-display font-bold text-xl text-forest">Lead Delivery Setup</h2>
               <p className="text-sm text-stone leading-relaxed">
-                FormSubmit emails you every lead but has no submission dashboard. Its private archive (last 30 days) is
-                readable through a simple API. Request your API key once, paste it below, and every lead from the contact
-                form, Hire Me brief, and chatbot will appear here.
+                Leads from the contact form, Hire Me brief, and chatbot are emailed to you, and can also be read back
+                here. The optional Web3Forms key below gives you reliable delivery plus a permanent submissions
+                dashboard. The FormSubmit archive (last 30 days) is readable through its API: request a key once and
+                paste it to browse leads inside the admin panel.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -2179,6 +2193,32 @@ function AdminPanel() {
                   Save Key
                 </button>
               </div>
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end pt-3 border-t border-sage/10">
+                <div>
+                  <label className="block text-[11px] font-semibold text-stone mb-1">
+                    Web3Forms Access Key (optional, recommended)
+                  </label>
+                  <input
+                    type="text"
+                    value={web3Key}
+                    onChange={(e) => setWeb3Key(e.target.value)}
+                    placeholder="Paste your free Web3Forms access key"
+                    className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSaveWeb3Key}
+                  className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold"
+                >
+                  Save Key
+                </button>
+              </div>
+              <p className="text-[11px] text-stone">
+                For reliable delivery and a permanent submissions dashboard: create a free key at web3forms.com with
+                this inbox, click the link in the email, and paste the access key here. Leads are sent through
+                Web3Forms first, with FormSubmit kept as an automatic backup.
+              </p>
               {leadsStatus && (
                 <p className="text-xs font-semibold text-sage-deep bg-sage-mist rounded-[1.25rem] px-4 py-3">
                   {leadsStatus}

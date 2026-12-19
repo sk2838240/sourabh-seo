@@ -62,7 +62,7 @@ export function Navbar() {
                 {data.seo.siteName}
               </span>
               <span className="text-[11px] text-stone hidden sm:block leading-none mt-0.5">
-                Delhi · Organic Growth
+                A SEO Professional
               </span>
             </div>
           </Link>
