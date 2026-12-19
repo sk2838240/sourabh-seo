@@ -76,7 +76,9 @@ export function BlogPostPage() {
     author: {
       '@type': 'Person',
       name: post.author,
-      sameAs: data.contact.linkedinUrl,
+      jobTitle: 'Strategic SEO Manager',
+      url: `${data.seo.baseUrl.replace(/\/$/, '')}/hire-me`,
+      sameAs: [data.contact.linkedinUrl],
     },
     image: post.image.startsWith('http')
       ? post.image
@@ -288,6 +290,59 @@ export function BlogPostPage() {
                     #{tag}
                   </span>
                 ))}
+              </div>
+
+              {/* Author Box (E-E-A-T) */}
+              <div className="rounded-[2rem] clay-card-static p-6 sm:p-7">
+                <div className="flex flex-col sm:flex-row gap-5">
+                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-sage-mist shadow-sm shrink-0 self-start">
+                    <img
+                      src={data.about.image}
+                      alt={`${post.author}, SEO Expert in Delhi`}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-sage mb-1">
+                      Written by
+                    </p>
+                    <h3 className="font-display font-bold text-lg text-forest">{post.author}</h3>
+                    <p className="text-xs text-stone mb-3">
+                      Strategic SEO Manager · Delhi NCR · Last reviewed {post.updatedDate}
+                    </p>
+                    <p className="text-sm text-forest/85 leading-relaxed mb-4">
+                      {data.about.paragraphs[0]?.replace(/^Welcome!\s*/, '')}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {data.about.credentialsPlaceholder.map((cred) => (
+                        <span
+                          key={cred}
+                          className="px-3 py-1 rounded-full bg-sage-mist text-sage-deep text-[11px] font-semibold"
+                        >
+                          {cred}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={data.contact.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A66C2] text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all"
+                      >
+                        <Linkedin className="w-3.5 h-3.5" />
+                        Connect on LinkedIn
+                      </a>
+                      <Link
+                        to="/hire-me"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full clay-btn-secondary text-forest text-xs font-semibold"
+                      >
+                        Work with Sourabh
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

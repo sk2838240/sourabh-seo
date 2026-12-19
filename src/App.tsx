@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { SiteProvider, useSite } from './context/SiteContext';
@@ -10,12 +10,18 @@ import { ScrollPopup } from './components/ScrollPopup';
 import { HomePage } from './pages/HomePage';
 import { BlogsPage } from './pages/BlogsPage';
 import { BlogPostPage } from './pages/BlogPostPage';
-import { ToolsPage } from './pages/ToolsPage';
-import { BulkUrlOpenerPage } from './pages/BulkUrlOpenerPage';
 import { ContactPage } from './pages/ContactPage';
 import { HireMePage } from './pages/HireMePage';
-import { AdminPage } from './pages/AdminPage';
-import { AdminLoginPage } from './pages/AdminLoginPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
+const BulkUrlOpenerPage = lazy(() =>
+  import('./pages/BulkUrlOpenerPage').then((m) => ({ default: m.BulkUrlOpenerPage }))
+);
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+const AdminLoginPage = lazy(() =>
+  import('./pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,19 +66,21 @@ function AppShell() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
           >
-            <Routes location={location}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/blogs" element={<BlogsPage />} />
-              <Route path="/blogs/:slug" element={<BlogPostPage />} />
-              <Route path="/tools" element={<ToolsPage />} />
-              <Route path="/tool/bulk-url-opener" element={<BulkUrlOpenerPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/hire-me" element={<HireMePage />} />
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/admin/*" element={<AdminPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            <Suspense fallback={null}>
+              <Routes location={location}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/blogs" element={<BlogsPage />} />
+                <Route path="/blogs/:slug" element={<BlogPostPage />} />
+                <Route path="/tools" element={<ToolsPage />} />
+                <Route path="/tool/bulk-url-opener" element={<BulkUrlOpenerPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/hire-me" element={<HireMePage />} />
+                <Route path="/admin/login" element={<AdminLoginPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/admin/*" element={<AdminPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
