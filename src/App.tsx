@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage';
 import { BlogsPage } from './pages/BlogsPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { ToolsPage } from './pages/ToolsPage';
+import { BulkUrlOpenerPage } from './pages/BulkUrlOpenerPage';
 import { ContactPage } from './pages/ContactPage';
 import { HireMePage } from './pages/HireMePage';
 import { AdminPage } from './pages/AdminPage';
@@ -63,6 +64,7 @@ function AppShell() {
               <Route path="/blogs" element={<BlogsPage />} />
               <Route path="/blogs/:slug" element={<BlogPostPage />} />
               <Route path="/tools" element={<ToolsPage />} />
+              <Route path="/tool/bulk-url-opener" element={<BulkUrlOpenerPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/hire-me" element={<HireMePage />} />
               <Route path="/admin/login" element={<AdminLoginPage />} />

@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Copy, Check } from 'lucide-react';
+import {
+  META_FONT,
+  META_PX_LIMIT,
+  TITLE_FONT,
+  TITLE_PX_LIMIT,
+  measureTextPixels,
+} from '../../lib/pixelWidth';
 
 export function QuickUtilities() {
   const [title, setTitle] = useState('');
@@ -25,16 +32,16 @@ export function QuickUtilities() {
     setTimeout(() => setCopied(null), 1600);
   };
 
-  const pill = (len: number, min: number, max: number) => {
-    const ok = len >= min && len <= max;
-    const tooLong = len > max;
+  const pill = (len: number, min: number, max: number, px: number, pxLimit: number) => {
+    const ok = len >= min && len <= max && px <= pxLimit;
+    const tooLong = len > max || px > pxLimit;
     return (
       <span
         className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
           ok ? 'bg-sage-mist text-sage-deep' : tooLong ? 'bg-terra-soft text-[#a04120]' : 'bg-oat text-stone'
         }`}
       >
-        {len} / {max} chars {ok ? '✓ Ideal' : tooLong ? 'Too long' : `Aim ${min}+`}
+        {len} / {max} chars · {px} / {pxLimit} px {ok ? '✓ Ideal' : tooLong ? 'Too long' : `Aim ${min}+`}
       </span>
     );
   };
@@ -72,7 +79,7 @@ export function QuickUtilities() {
       <div className="rounded-[1.5rem] bg-oat/55 border border-sage/12 p-5 space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="font-display font-bold text-sm text-forest">Title length</h4>
-          {pill(title.trim().length, 40, 60)}
+          {pill(title.trim().length, 40, 60, measureTextPixels(title, TITLE_FONT), TITLE_PX_LIMIT)}
         </div>
         <input
           type="text"
@@ -81,13 +88,15 @@ export function QuickUtilities() {
           placeholder="Paste a page title..."
           className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
         />
-        <p className="text-[11px] text-stone">Google truncates titles around 60 characters on desktop.</p>
+        <p className="text-[11px] text-stone">
+          Google truncates titles around 580 px (about 60 characters) on desktop.
+        </p>
       </div>
 
       <div className="rounded-[1.5rem] bg-oat/55 border border-sage/12 p-5 space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="font-display font-bold text-sm text-forest">Meta description length</h4>
-          {pill(meta.trim().length, 120, 160)}
+          {pill(meta.trim().length, 120, 160, measureTextPixels(meta, META_FONT), META_PX_LIMIT)}
         </div>
         <textarea
           rows={3}
@@ -96,7 +105,9 @@ export function QuickUtilities() {
           placeholder="Paste a meta description..."
           className="w-full px-4 py-2.5 rounded-[1.25rem] text-sm clay-input resize-none"
         />
-        <p className="text-[11px] text-stone">Aim for 120 to 160 characters so it displays fully.</p>
+        <p className="text-[11px] text-stone">
+          Aim for 120 to 160 characters (under 1160 px) so it displays fully on desktop.
+        </p>
       </div>
     </div>
   );

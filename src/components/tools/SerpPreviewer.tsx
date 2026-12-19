@@ -1,15 +1,22 @@
 import { useState } from 'react';
+import {
+  META_FONT,
+  META_PX_LIMIT,
+  TITLE_FONT,
+  TITLE_PX_LIMIT,
+  measureTextPixels,
+} from '../../lib/pixelWidth';
 
-function LenPill({ len, min, max }: { len: number; min: number; max: number }) {
-  const ok = len >= min && len <= max;
-  const tooLong = len > max;
+function LenPill({ len, min, max, px, pxLimit }: { len: number; min: number; max: number; px: number; pxLimit: number }) {
+  const ok = len >= min && len <= max && px <= pxLimit;
+  const tooLong = len > max || px > pxLimit;
   return (
     <span
       className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
         ok ? 'bg-sage-mist text-sage-deep' : tooLong ? 'bg-terra-soft text-[#a04120]' : 'bg-oat text-stone'
       }`}
     >
-      {len} / {max} chars {ok ? '✓ Ideal' : tooLong ? 'Too long' : `Aim ${min}+`}
+      {len} / {max} chars · {px} / {pxLimit} px {ok ? '✓ Ideal' : tooLong ? 'Too long' : `Aim ${min}+`}
     </span>
   );
 }
@@ -40,7 +47,7 @@ export function SerpPreviewer() {
         <div>
           <div className="flex items-center justify-between mb-1">
             <label className="text-[11px] font-semibold text-stone">Page title</label>
-            <LenPill len={titleLen} min={40} max={60} />
+            <LenPill len={titleLen} min={40} max={60} px={measureTextPixels(title, TITLE_FONT)} pxLimit={TITLE_PX_LIMIT} />
           </div>
           <input
             type="text"
@@ -52,7 +59,7 @@ export function SerpPreviewer() {
         <div>
           <div className="flex items-center justify-between mb-1">
             <label className="text-[11px] font-semibold text-stone">Meta description</label>
-            <LenPill len={descLen} min={120} max={160} />
+            <LenPill len={descLen} min={120} max={160} px={measureTextPixels(description, META_FONT)} pxLimit={META_PX_LIMIT} />
           </div>
           <textarea
             rows={2}
@@ -108,8 +115,8 @@ export function SerpPreviewer() {
       </div>
 
       <p className="text-[11px] text-stone">
-        Truncation is an approximation of Google's current pixel-based limits. Aim for titles under 60 characters and
-        descriptions under 160.
+        Truncation is an approximation of Google's current pixel-based limits (desktop: about 580 px for titles and
+        1160 px for descriptions). Aim for titles under 60 characters and descriptions under 160.
       </p>
     </div>
   );

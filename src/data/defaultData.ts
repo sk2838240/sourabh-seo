@@ -136,7 +136,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     {
       id: 'pkg-audit',
       name: 'Deep SEO & Update Audit',
-      price: '[₹XX,XXX]',
+      price: '₹25,000',
       cadence: 'one-time',
       tagline: 'Ideal if you want a crisp diagnosis and prioritized 90-day roadmap before committing long term.',
       popular: false,
@@ -151,7 +151,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     {
       id: 'pkg-growth',
       name: 'Delhi Growth Retainer',
-      price: '[₹XX,XXX]',
+      price: '₹45,000',
       cadence: 'per month',
       tagline: 'Ongoing strategic SEO for brands ready to compound leads, maps visibility, and organic authority.',
       popular: true,
