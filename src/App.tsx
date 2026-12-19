@@ -46,6 +46,7 @@ function ToastBanner() {
 
 function AppShell() {
   const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest">
       <ScrollToTop />
@@ -76,8 +77,8 @@ function AppShell() {
         </AnimatePresence>
       </main>
       <Footer />
-      <FloatingActions />
-      <ScrollPopup />
+      {!isAdminRoute && <FloatingActions />}
+      {!isAdminRoute && <ScrollPopup />}
       <ToastBanner />
     </div>
   );
