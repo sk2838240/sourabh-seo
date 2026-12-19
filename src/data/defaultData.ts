@@ -538,8 +538,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
   },
   seo: {
     siteName: 'Sourabh SEO',
-    titleTemplate: '%s | Sourabh SEO, SEO Expert in Delhi',
-    defaultTitle: 'Sourabh SEO, SEO Expert in Delhi | Organic Growth & Strategy',
+    titleTemplate: '%s',
+    defaultTitle: 'Sourabh SEO, SEO Expert in Delhi',
     defaultMetaDescription:
       'Partner with Sourabh SEO, an experienced SEO Expert in Delhi specializing in technical SEO, local Delhi NCR rankings, AI Overview readiness, and algorithm recovery.',
     metaKeywords:
