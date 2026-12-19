@@ -1,0 +1,94 @@
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
+import { SiteProvider, useSite } from './context/SiteContext';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { FloatingActions } from './components/FloatingActions';
+import { ScrollPopup } from './components/ScrollPopup';
+import { HomePage } from './pages/HomePage';
+import { BlogsPage } from './pages/BlogsPage';
+import { BlogPostPage } from './pages/BlogPostPage';
+import { ToolsPage } from './pages/ToolsPage';
+import { ContactPage } from './pages/ContactPage';
+import { HireMePage } from './pages/HireMePage';
+import { AdminPage } from './pages/AdminPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
+
+function ToastBanner() {
+  const { toastMessage } = useSite();
+  return (
+    <AnimatePresence>
+      {toastMessage && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.95 }}
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-forest text-white text-xs font-semibold shadow-xl flex items-center gap-2 pointer-events-none"
+        >
+          <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
+          <span>{toastMessage}</span>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function AppShell() {
+  const location = useLocation();
+  return (
+    <div className="min-h-screen flex flex-col bg-cream text-forest">
+      <ScrollToTop />
+      <Navbar />
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <Routes location={location}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/blogs" element={<BlogsPage />} />
+              <Route path="/blogs/:slug" element={<BlogPostPage />} />
+              <Route path="/tools" element={<ToolsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/hire-me" element={<HireMePage />} />
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/*" element={<AdminPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
+      </main>
+      <Footer />
+      <FloatingActions />
+      <ScrollPopup />
+      <ToastBanner />
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <SiteProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </SiteProvider>
+  );
+}
+
+export default App;
