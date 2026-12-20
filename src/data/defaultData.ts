@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-20T07:30:00.000Z",
+  "publishedAt": "2026-12-20T07:40:50.620Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -632,7 +632,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
   "footer": {
     "brandSubtext": "SEO Expert in Delhi",
     "tagline": "Calm, durable organic growth strategy for Delhi NCR businesses and modern digital brands, grounded in clean technical SEO, local trust, and official Google guidance.",
-    "note": "Portrait, content, and SEO settings are all editable inside the Admin Panel.",
+    "note": "For any issue or content related correct please connect to me directly.",
     "copyright": "© {year} {site}. All rights reserved.",
     "navItems": [
       {
