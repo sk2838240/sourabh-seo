@@ -543,7 +543,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     defaultMetaDescription:
       'Partner with Sourabh SEO, an experienced SEO Expert in Delhi specializing in technical SEO, local Delhi NCR rankings, AI Overview readiness, and algorithm recovery.',
     metaKeywords:
-      'SEO Expert in Delhi, Sourabh SEO, Delhi NCR SEO consultant, local SEO Delhi, technical SEO India, Google December 2026 core update, SEO recovery audit',
+      'seo expert in delhi, sourabh seo, delhi ncr seo consultant, local seo delhi, technical seo india, google december 2026 core update, seo recovery audit',
     baseUrl: 'https://sourabhseo.example',
     ogImage: '/images/og-card.png',
     twitterHandle: '',

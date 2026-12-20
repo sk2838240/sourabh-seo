@@ -26,6 +26,7 @@ import {
   Smartphone,
   Eye,
   LogOut,
+  Save,
   GripVertical,
   Upload,
   Image as ImageIcon,
@@ -803,6 +804,17 @@ function AdminPanel() {
     );
   };
 
+  const [seoSaved, setSeoSaved] = useState(false);
+
+  const handleSaveSeo = () => {
+    // SEO fields already persist on every keystroke; this forces a fresh write
+    // and gives an explicit confirmation.
+    updateSiteData((p) => ({ ...p, seo: { ...p.seo } }));
+    showToast('SEO settings saved to this browser.');
+    setSeoSaved(true);
+    window.setTimeout(() => setSeoSaved(false), 2000);
+  };
+
   const copySet = (patch: Partial<SiteCopy>) =>
     updateSiteData((p) => ({ ...p, copy: { ...p.copy, ...patch } }));
 
@@ -1026,7 +1038,23 @@ function AdminPanel() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 space-y-6">
               <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-5">
-                <h2 className="font-display font-bold text-xl text-forest">Global Meta & Positioning</h2>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-display font-bold text-xl text-forest">Global Meta & Positioning</h2>
+                    <p className="text-[11px] text-stone mt-1 max-w-md">
+                      Every field auto-saves to this browser as you type. The deployed website reads its values from
+                      the site code, so send final values to your developer to publish them for all visitors.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSaveSeo}
+                    className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2 shrink-0"
+                  >
+                    {seoSaved ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
+                    {seoSaved ? 'Saved!' : 'Save SEO Settings'}
+                  </button>
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -1100,6 +1128,10 @@ function AdminPanel() {
                     }
                     className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
                   />
+                  <p className="text-[11px] text-stone mt-1">
+                    Fallback for pages without their own keywords (every site page now has unique ones). Values are
+                    lowercased automatically.
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1115,6 +1147,12 @@ function AdminPanel() {
                       }
                       className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
                     />
+                    <p className="text-[11px] text-stone mt-1.5 break-all">
+                      Drives canonical, Open Graph, sitemap & schema URLs. Preview:{' '}
+                      <span className="font-mono font-semibold text-sage-deep">
+                        {data.seo.baseUrl.replace(/\/$/, '')}/
+                      </span>
+                    </p>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-forest mb-1.5">

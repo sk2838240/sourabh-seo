@@ -200,6 +200,7 @@ export function ToolsPage() {
       <SeoHead
         title="Tools I Use: My 2026 SEO Stack"
         description="The exact SEO tool stack Sourabh uses for keyword research, technical audits, Core Web Vitals, analytics, and reputation work: Semrush, Ahrefs, Screaming Frog, GSC, GA4, and more."
+        keywords="free seo tools, online seo tools, bulk url opener, serp preview tool, schema generator, keyword density checker, robots txt analyzer"
         canonicalPath="/tools"
       />
 

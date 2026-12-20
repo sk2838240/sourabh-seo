@@ -68,7 +68,11 @@ export function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      <SeoHead canonicalPath="/" jsonLd={faqSchema} />
+      <SeoHead
+        canonicalPath="/"
+        keywords="seo expert in delhi, sourabh seo, delhi ncr seo consultant, local seo delhi, technical seo india, seo audit delhi, google algorithm recovery"
+        jsonLd={faqSchema}
+      />
 
       {/* HERO SECTION */}
       <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">

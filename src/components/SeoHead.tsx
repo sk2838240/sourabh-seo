@@ -4,6 +4,7 @@ import { useSite } from '../context/SiteContext';
 interface SeoHeadProps {
   title?: string;
   description?: string;
+  keywords?: string;
   canonicalPath?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -35,6 +36,7 @@ function setLink(rel: string, href: string) {
 export function SeoHead({
   title,
   description,
+  keywords,
   canonicalPath = '/',
   ogImage,
   ogType = 'website',
@@ -64,7 +66,7 @@ export function SeoHead({
 
     document.title = fullTitle;
     setMeta('description', fullDesc);
-    setMeta('keywords', seo.metaKeywords);
+    setMeta('keywords', (keywords || seo.metaKeywords).toLowerCase());
     setMeta(
       'robots',
       noIndex
@@ -131,7 +133,7 @@ export function SeoHead({
     } else if (script) {
       script.remove();
     }
-  }, [data.seo, data.contact.linkedinUrl, title, description, canonicalPath, ogImage, ogType, jsonLd, noIndex]);
+  }, [data.seo, data.contact.linkedinUrl, title, description, keywords, canonicalPath, ogImage, ogType, jsonLd, noIndex]);
 
   return null;
 }

@@ -56,6 +56,7 @@ export function ContactPage() {
       <SeoHead
         title="Contact Now: Speak with an SEO Expert in Delhi"
         description="Get in touch with Sourabh SEO via email, phone, WhatsApp, LinkedIn, or the contact form for SEO consulting in Delhi NCR and globally."
+        keywords="contact seo expert delhi, hire seo consultant delhi, seo consultation new delhi, book seo audit delhi, delhi ncr seo help"
         canonicalPath="/contact"
       />
 

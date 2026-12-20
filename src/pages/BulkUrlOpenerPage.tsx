@@ -67,6 +67,7 @@ export function BulkUrlOpenerPage() {
       <SeoHead
         title="Bulk URL Opener Online: Open URLs in Bulk Free"
         description="Free bulk url opener online. Paste your list and open urls in bulk in new tabs, instantly and privately in your browser. No bulk url opener extension download needed."
+        keywords="bulk url opener, bulk url opener online, bulk url opener extension, open urls in bulk, url opener bulk tool, bulk open urls, bulk url opener chrome"
         canonicalPath="/tool/bulk-url-opener"
         jsonLd={faqSchema}
       />

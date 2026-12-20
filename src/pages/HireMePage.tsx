@@ -66,6 +66,7 @@ export function HireMePage() {
       <SeoHead
         title="Hire Sourabh SEO: SEO Packages & Consulting in Delhi"
         description="Hire Sourabh SEO, your SEO Expert in Delhi, for technical audits, local Delhi NCR growth retainers, algorithm update recovery, and custom SEO advisory."
+        keywords="hire seo expert delhi, seo packages delhi, seo consultant pricing, monthly seo retainer india, seo audit cost delhi"
         canonicalPath="/hire-me"
       />
 

@@ -33,6 +33,7 @@ export function BlogsPage() {
       <SeoHead
         title="SEO Blogs & Google Algorithm Updates (2026)"
         description="Read SEO-optimized insights from Sourabh SEO, including Google’s December 2026 core update, December 8–9 spam update, Search Central docs, AI Overviews, and Delhi local SEO."
+        keywords="seo blog india, google algorithm updates, google core update news, seo guides, local seo delhi blog, ai overviews seo"
         canonicalPath="/blogs"
       />
 
