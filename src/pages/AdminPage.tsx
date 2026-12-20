@@ -2189,7 +2189,8 @@ function AdminPanel() {
               </Reorder.Group>
               <p className="text-[11px] text-stone">
                 Drag the grip to reorder. Paths must match site routes: /, /blogs, /tools, /tool/bulk-url-opener,
-                /contact, /hire-me. These links appear in both the navbar and the footer navigation.
+                /contact, /hire-me. These links appear in the navbar (desktop and mobile). The footer has its own
+                separate navigation list below.
               </p>
             </div>
 
@@ -2231,10 +2232,180 @@ function AdminPanel() {
                   className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
                 />
               </div>
-              <p className="text-[11px] text-stone">
-                Contact details (location, phone, email) are edited in the Site Content tab. The footer navigation
-                mirrors the navbar links above, plus the Admin shortcut. The copyright year updates automatically.
-              </p>
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">Copyright text</label>
+                <input
+                  type="text"
+                  value={data.footer.copyright}
+                  onChange={(e) =>
+                    updateSiteData((p) => ({ ...p, footer: { ...p.footer, copyright: e.target.value } }))
+                  }
+                  className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                />
+                <p className="text-[11px] text-stone mt-1">
+                  Placeholders: {'{year}'} inserts the current year, {'{site}'} inserts the site name.
+                </p>
+              </div>
+
+              {/* Footer navigation */}
+              <div className="pt-3 border-t border-sage/10 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display font-bold text-sm text-forest">Footer Navigation</h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateSiteData((p) => ({
+                        ...p,
+                        footer: {
+                          ...p.footer,
+                          navItems: [
+                            ...p.footer.navItems,
+                            { id: `fnav-${Date.now()}`, label: 'New Link', path: '/contact' },
+                          ],
+                        },
+                      }))
+                    }
+                    className="px-4 py-2 rounded-full clay-btn-secondary text-forest text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Footer Link
+                  </button>
+                </div>
+                <Reorder.Group
+                  as="div"
+                  axis="y"
+                  values={data.footer.navItems}
+                  onReorder={(values) =>
+                    updateSiteData((p) => ({ ...p, footer: { ...p.footer, navItems: values } }))
+                  }
+                  className="space-y-2.5"
+                >
+                  {data.footer.navItems.map((item) => (
+                    <ReorderableItem key={item.id} value={item}>
+                      {(grip) => (
+                        <div className="flex items-center gap-2 rounded-[1.5rem] bg-oat/55 border border-sage/10 p-2.5">
+                          {grip}
+                          <input
+                            type="text"
+                            value={item.label}
+                            onChange={(e) =>
+                              updateSiteData((p) => ({
+                                ...p,
+                                footer: {
+                                  ...p.footer,
+                                  navItems: p.footer.navItems.map((x) =>
+                                    x.id === item.id ? { ...x, label: e.target.value } : x
+                                  ),
+                                },
+                              }))
+                            }
+                            className="flex-1 px-3.5 py-2 rounded-full text-sm font-semibold clay-input"
+                          />
+                          <input
+                            type="text"
+                            value={item.path}
+                            onChange={(e) =>
+                              updateSiteData((p) => ({
+                                ...p,
+                                footer: {
+                                  ...p.footer,
+                                  navItems: p.footer.navItems.map((x) =>
+                                    x.id === item.id ? { ...x, path: e.target.value } : x
+                                  ),
+                                },
+                              }))
+                            }
+                            placeholder="/path"
+                            className="w-44 px-3.5 py-2 rounded-full text-xs font-mono clay-input"
+                          />
+                          <DeleteButton
+                            withText={false}
+                            small
+                            onConfirm={() =>
+                              updateSiteData((p) => ({
+                                ...p,
+                                footer: {
+                                  ...p.footer,
+                                  navItems: p.footer.navItems.filter((x) => x.id !== item.id),
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                      )}
+                    </ReorderableItem>
+                  ))}
+                </Reorder.Group>
+                <p className="text-[11px] text-stone">
+                  This list is independent from the navbar above. The Admin &amp; SEO Studio link is always added
+                  automatically after these.
+                </p>
+              </div>
+
+              {/* Footer contact details */}
+              <div className="pt-3 border-t border-sage/10 space-y-3">
+                <h3 className="font-display font-bold text-sm text-forest">Footer Contact Details</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="sm:col-span-2">
+                    <label className="block text-[11px] font-semibold text-stone mb-1">Location</label>
+                    <input
+                      type="text"
+                      value={data.contact.location}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({ ...p, contact: { ...p.contact, location: e.target.value } }))
+                      }
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-stone mb-1">Phone (display)</label>
+                    <input
+                      type="text"
+                      value={data.contact.phoneDisplay}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({ ...p, contact: { ...p.contact, phoneDisplay: e.target.value } }))
+                      }
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-stone mb-1">Phone (click-to-call)</label>
+                    <input
+                      type="text"
+                      value={data.contact.phoneHref}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({ ...p, contact: { ...p.contact, phoneHref: e.target.value } }))
+                      }
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-stone mb-1">Email</label>
+                    <input
+                      type="email"
+                      value={data.contact.email}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({ ...p, contact: { ...p.contact, email: e.target.value } }))
+                      }
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-stone mb-1">LinkedIn URL</label>
+                    <input
+                      type="text"
+                      value={data.contact.linkedinUrl}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({ ...p, contact: { ...p.contact, linkedinUrl: e.target.value } }))
+                      }
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                  </div>
+                </div>
+                <p className="text-[11px] text-stone">
+                  These fields also power the Site Content contact card, the Contact page, and the floating buttons.
+                </p>
+              </div>
             </div>
           </div>
         )}

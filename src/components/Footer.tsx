@@ -64,7 +64,7 @@ export function Footer() {
             <div className="md:col-span-3">
               <h3 className="font-display font-semibold text-white text-sm mb-4">Navigation</h3>
               <ul className="space-y-2.5 text-sm text-cream/70">
-                {data.nav.items.map((item) => (
+                {data.footer.navItems.map((item) => (
                   <li key={item.id}>
                     <Link to={item.path} className="hover:text-white transition-colors">
                       {item.label}
@@ -104,7 +104,11 @@ export function Footer() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/55">
-            <p>© {year} {data.seo.siteName}. All rights reserved.</p>
+            <p>
+              {data.footer.copyright
+                .replace(/\{year\}/g, String(year))
+                .replace(/\{site\}/g, data.seo.siteName)}
+            </p>
             <p>{data.footer.note}</p>
           </div>
         </div>

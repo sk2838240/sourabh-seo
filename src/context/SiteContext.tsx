@@ -50,6 +50,7 @@ function loadInitialData(): SiteData {
     if (!raw) return DEFAULT_SITE_DATA;
     const parsed = JSON.parse(raw) as Partial<SiteData>;
     const parsedNav = parsed.nav;
+    const parsedFooter = parsed.footer;
     return {
       ...DEFAULT_SITE_DATA,
       ...parsed,
@@ -58,7 +59,15 @@ function loadInitialData(): SiteData {
       contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) },
       seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo || {}) },
       popup: { ...DEFAULT_SITE_DATA.popup, ...(parsed.popup || {}) },
-      footer: { ...DEFAULT_SITE_DATA.footer, ...(parsed.footer || {}) },
+      footer: parsedFooter
+        ? {
+            ...DEFAULT_SITE_DATA.footer,
+            ...parsedFooter,
+            navItems: Array.isArray(parsedFooter.navItems)
+              ? parsedFooter.navItems
+              : DEFAULT_SITE_DATA.footer.navItems,
+          }
+        : DEFAULT_SITE_DATA.footer,
       nav: parsedNav
         ? {
             ...DEFAULT_SITE_DATA.nav,
@@ -115,6 +124,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
           return { ok: false, error: 'Invalid backup JSON: missing hero or blogs fields.' };
         }
         const parsedNav = parsed.nav;
+        const parsedFooter = parsed.footer;
         setData({
           ...DEFAULT_SITE_DATA,
           ...parsed,
@@ -123,7 +133,15 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
           contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) },
           seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo || {}) },
           popup: { ...DEFAULT_SITE_DATA.popup, ...(parsed.popup || {}) },
-          footer: { ...DEFAULT_SITE_DATA.footer, ...(parsed.footer || {}) },
+          footer: parsedFooter
+            ? {
+                ...DEFAULT_SITE_DATA.footer,
+                ...parsedFooter,
+                navItems: Array.isArray(parsedFooter.navItems)
+                  ? parsedFooter.navItems
+                  : DEFAULT_SITE_DATA.footer.navItems,
+              }
+            : DEFAULT_SITE_DATA.footer,
           nav: parsedNav
             ? {
                 ...DEFAULT_SITE_DATA.nav,

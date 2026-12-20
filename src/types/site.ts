@@ -153,6 +153,8 @@ export interface SiteFooter {
   brandSubtext: string;
   tagline: string;
   note: string;
+  copyright: string;
+  navItems: NavItem[];
 }
 
 export interface SiteData {

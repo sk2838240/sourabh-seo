@@ -580,5 +580,13 @@ export const DEFAULT_SITE_DATA: SiteData = {
     tagline:
       'Calm, durable organic growth strategy for Delhi NCR businesses and modern digital brands, grounded in clean technical SEO, local trust, and official Google guidance.',
     note: 'Portrait, content, and SEO settings are all editable inside the Admin Panel.',
+    copyright: '© {year} {site}. All rights reserved.',
+    navItems: [
+      { id: 'fnav-home', label: 'Home', path: '/' },
+      { id: 'fnav-blogs', label: 'Blogs & Google Updates', path: '/blogs' },
+      { id: 'fnav-contact', label: 'Contact Now', path: '/contact' },
+      { id: 'fnav-hireme', label: 'Hire Me', path: '/hire-me' },
+      { id: 'fnav-tools', label: 'Tools I Use', path: '/tools' },
+    ],
   },
 };
