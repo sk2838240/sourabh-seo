@@ -90,8 +90,9 @@ export function BlogPostPage() {
       <SeoHead
         title={post.seoTitle || post.title}
         description={post.metaDescription}
-        keywords={[post.focusKeyword, ...post.tags].filter(Boolean).join(', ')}
+        keywords={post.metaKeywords?.trim() || [post.focusKeyword, ...post.tags].filter(Boolean).join(', ')}
         canonicalPath={`/blogs/${post.slug}`}
+        canonicalUrl={post.canonicalUrl.trim() || undefined}
         ogImage={post.image}
         ogType="article"
         jsonLd={articleSchema}

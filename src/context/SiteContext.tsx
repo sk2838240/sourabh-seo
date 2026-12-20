@@ -100,6 +100,7 @@ function loadInitialData(): SiteData {
           }
         : DEFAULT_SITE_DATA.nav,
       copy: mergeCopy(parsed.copy),
+      redirects: Array.isArray(parsed.redirects) ? parsed.redirects : DEFAULT_SITE_DATA.redirects,
     };
   } catch {
     return DEFAULT_SITE_DATA;
@@ -175,6 +176,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
               }
             : DEFAULT_SITE_DATA.nav,
           copy: mergeCopy(parsed.copy),
+          redirects: Array.isArray(parsed.redirects) ? parsed.redirects : DEFAULT_SITE_DATA.redirects,
         });
         showToast('Imported site backup successfully.');
         return { ok: true };

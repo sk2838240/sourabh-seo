@@ -188,7 +188,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       metaDescription:
         'A calm breakdown of Google’s December 2, 2026 broad core update rollout, why it overlapped with the spam update, and a practical recovery checklist for Delhi businesses.',
       focusKeyword: 'Google December 2026 core update',
-      canonicalUrl: 'https://sourabh-seo.vercel.app/blogs/google-december-2026-core-update-analysis-recovery',
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'Google Updates',
       date: '2026-12-18',
       updatedDate: '2026-12-19',
@@ -258,7 +259,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       metaDescription:
         'Understand Google’s fast December 8–9, 2026 spam update, its December 1 documentation update, and how to safeguard your site from manipulative SEO risks.',
       focusKeyword: 'Google December 2026 spam update',
-      canonicalUrl: 'https://sourabh-seo.vercel.app/blogs/google-december-2026-spam-update-guide',
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'Google Updates',
       date: '2026-12-12',
       updatedDate: '2026-12-18',
@@ -319,7 +321,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       metaDescription:
         'A digestible roundup of the most important 2026 updates on Google Search Central documentation, from Generative AI fundamentals to Search Console reporting.',
       focusKeyword: 'Google Search documentation updates 2026',
-      canonicalUrl: 'https://sourabh-seo.vercel.app/blogs/google-search-documentation-updates-2026-highlights',
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'Technical SEO',
       date: '2026-12-05',
       updatedDate: '2026-12-18',
@@ -372,7 +375,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       metaDescription:
         'Learn how Google’s 2026 Generative AI optimization guide reframes AEO and GEO around classic SEO fundamentals, helpful structure, and clear citations.',
       focusKeyword: 'AI Overviews SEO guide 2026',
-      canonicalUrl: 'https://sourabh-seo.vercel.app/blogs/ai-overviews-aeo-geo-still-seo-2026',
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'AI Search',
       date: '2026-11-26',
       updatedDate: '2026-12-10',
@@ -421,7 +425,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       metaDescription:
         'Actionable local SEO playbook for Delhi, Noida, and Gurugram businesses, covering Google Business Profile, neighborhood pages, reviews, and high-trust conversion UX.',
       focusKeyword: 'SEO Expert in Delhi',
-      canonicalUrl: 'https://sourabh-seo.vercel.app/blogs/local-seo-expert-guide-delhi-ncr-2027',
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'Local SEO',
       date: '2026-11-18',
       updatedDate: '2026-12-14',
@@ -688,4 +693,5 @@ export const DEFAULT_SITE_DATA: SiteData = {
       locationOptions: ['Delhi NCR', 'Rest of India', 'International'],
     },
   },
+  redirects: [],
 };

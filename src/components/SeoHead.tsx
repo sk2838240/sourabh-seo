@@ -6,6 +6,7 @@ interface SeoHeadProps {
   description?: string;
   keywords?: string;
   canonicalPath?: string;
+  canonicalUrl?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -38,6 +39,7 @@ export function SeoHead({
   description,
   keywords,
   canonicalPath = '/',
+  canonicalUrl: canonicalOverride,
   ogImage,
   ogType = 'website',
   jsonLd,
@@ -55,7 +57,8 @@ export function SeoHead({
 
     const fullDesc = description || seo.defaultMetaDescription;
     const base = seo.baseUrl.replace(/\/$/, '');
-    const canonicalUrl = `${base}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+    const autoCanonical = `${base}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+    const canonicalUrl = canonicalOverride?.trim() || autoCanonical;
     const imageUrl = ogImage
       ? ogImage.startsWith('http')
         ? ogImage
@@ -133,7 +136,7 @@ export function SeoHead({
     } else if (script) {
       script.remove();
     }
-  }, [data.seo, data.contact.linkedinUrl, title, description, keywords, canonicalPath, ogImage, ogType, jsonLd, noIndex]);
+  }, [data.seo, data.contact.linkedinUrl, title, description, keywords, canonicalPath, canonicalOverride, ogImage, ogType, jsonLd, noIndex]);
 
   return null;
 }

@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { SiteProvider, useSite } from './context/SiteContext';
@@ -31,6 +31,27 @@ function ScrollToTop() {
   return null;
 }
 
+function RedirectManager() {
+  const { data } = useSite();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const normalize = (p: string) => (p.replace(/\/+$/, '') || '/').toLowerCase();
+    const current = normalize(location.pathname);
+    const rule = data.redirects.find((r) => normalize(r.from) === current);
+    if (!rule || !rule.to.trim()) return;
+    const target = rule.to.trim();
+    if (/^https?:\/\//i.test(target)) {
+      window.location.replace(target);
+    } else {
+      navigate(target, { replace: true });
+    }
+  }, [location.pathname, data.redirects, navigate]);
+
+  return null;
+}
+
 function ToastBanner() {
   const { toastMessage } = useSite();
   return (
@@ -52,12 +73,19 @@ function ToastBanner() {
 
 function AppShell() {
   const location = useLocation();
+  const { data } = useSite();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const normalize = (p: string) => (p.replace(/\/+$/, '') || '/').toLowerCase();
+  const pendingRedirect = data.redirects.some(
+    (r) => normalize(r.from) === normalize(location.pathname) && r.to.trim()
+  );
   return (
     <div className="min-h-screen flex flex-col bg-cream text-forest">
       <ScrollToTop />
+      <RedirectManager />
       <Navbar />
       <main className="flex-1">
+        {!pendingRedirect && (
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -83,6 +111,7 @@ function AppShell() {
             </Suspense>
           </motion.div>
         </AnimatePresence>
+        )}
       </main>
       <Footer />
       {!isAdminRoute && <FloatingActions />}

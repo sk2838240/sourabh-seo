@@ -10,6 +10,8 @@ import {
   MessageSquareQuote,
   PanelTop,
   Type,
+  Route,
+  ArrowRight,
   Inbox,
   Plus,
   Trash2,
@@ -57,6 +59,7 @@ type AdminTab =
   | 'social'
   | 'navfooter'
   | 'copy'
+  | 'redirects'
   | 'leads';
 
 const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -68,6 +71,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
   { id: 'social', label: 'Reviews & FAQs', icon: MessageSquareQuote },
   { id: 'navfooter', label: 'Nav & Footer', icon: PanelTop },
   { id: 'copy', label: 'Page Copy', icon: Type },
+  { id: 'redirects', label: 'Redirects', icon: Route },
   { id: 'leads', label: 'Lead Delivery', icon: Inbox },
 ];
 
@@ -536,11 +540,19 @@ function auditBlogPost(post: BlogPost, baseUrl: string): { score: number; checks
     internalLinks >= 1 ? `${internalLinks} internal link(s)` : 'No internal links found in the article'
   );
   const expectedCanonical = `${baseUrl.replace(/\/$/, '')}/blogs/${post.slug}`;
+  const customCanonical = post.canonicalUrl.trim();
+  const malformedCanonical = customCanonical !== '' && !/^https?:\/\//i.test(customCanonical);
   add(
     'canonical',
-    'Canonical URL matches slug',
-    post.canonicalUrl === expectedCanonical ? 'pass' : 'warn',
-    post.canonicalUrl === expectedCanonical ? 'Canonical is in sync' : `Expected ${expectedCanonical}`
+    'Canonical URL',
+    malformedCanonical ? 'warn' : 'pass',
+    !customCanonical
+      ? `Automatic: ${expectedCanonical}`
+      : malformedCanonical
+      ? 'Override must be a full URL starting with https://'
+      : customCanonical === expectedCanonical
+      ? 'In sync with the automatic canonical'
+      : `Custom override: ${customCanonical}`
   );
 
   const score = Math.round(
@@ -758,7 +770,8 @@ function AdminPanel() {
       metaDescription:
         'Write a compelling 120–160 character meta description targeting your focus keyword to maximize click-through rate from Google Search results.',
       focusKeyword: 'SEO Expert in Delhi',
-      canonicalUrl: `${data.seo.baseUrl.replace(/\/$/, '')}/blogs/${slug}`,
+      metaKeywords: '',
+      canonicalUrl: '',
       category: 'Google Updates',
       date: today,
       updatedDate: today,
@@ -805,6 +818,22 @@ function AdminPanel() {
   };
 
   const [seoSaved, setSeoSaved] = useState(false);
+
+  const vercelRedirectsJson = useMemo(() => {
+    const items = data.redirects
+      .filter((r) => r.from.trim() && r.to.trim())
+      .map((r) => ({
+        source: r.from.trim(),
+        destination: r.to.trim(),
+        permanent: r.permanent,
+      }));
+    return JSON.stringify({ redirects: items }, null, 2);
+  }, [data.redirects]);
+
+  const handleCopyVercelRedirects = () => {
+    navigator.clipboard?.writeText(vercelRedirectsJson).catch(() => {});
+    showToast('vercel.json redirects block copied to clipboard.');
+  };
 
   const handleSaveSeo = () => {
     // SEO fields already persist on every keystroke; this forces a fresh write
@@ -1624,6 +1653,36 @@ function AdminPanel() {
                         className="w-full px-4 py-2.5 rounded-[1.25rem] text-sm clay-input resize-none"
                       />
                     </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-forest mb-1">Meta Keywords</label>
+                      <input
+                        type="text"
+                        value={selectedBlog.metaKeywords || ''}
+                        onChange={(e) => updateBlog(selectedBlog.id, { metaKeywords: e.target.value })}
+                        placeholder="comma, separated, keywords"
+                        className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                      />
+                      <p className="text-[11px] text-stone mt-1">
+                        Lowercased automatically on the site. Leave empty to auto-generate from the focus keyword +
+                        tags.
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-forest mb-1">
+                        Canonical URL (optional override)
+                      </label>
+                      <input
+                        type="text"
+                        value={selectedBlog.canonicalUrl || ''}
+                        onChange={(e) => updateBlog(selectedBlog.id, { canonicalUrl: e.target.value })}
+                        placeholder={`Auto: ${data.seo.baseUrl.replace(/\/$/, '')}/blogs/${selectedBlog.slug}`}
+                        className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                      />
+                      <p className="text-[11px] text-stone mt-1">
+                        Leave empty to keep the automatic canonical (base URL + /blogs/slug). Enter a full URL to
+                        override it.
+                      </p>
+                    </div>
                     <div className="flex items-center gap-4">
                       <label className="inline-flex items-center gap-2 text-xs font-semibold text-forest cursor-pointer">
                         <input
@@ -1636,7 +1695,8 @@ function AdminPanel() {
                     </div>
                     <div className="rounded-[1.25rem] bg-white p-3.5 border border-sage/10">
                       <p className="text-[11px] text-[#4d5156] truncate">
-                        {data.seo.baseUrl}/blogs/{selectedBlog.slug}
+                        {selectedBlog.canonicalUrl.trim() ||
+                          `${data.seo.baseUrl.replace(/\/$/, '')}/blogs/${selectedBlog.slug}`}
                       </p>
                       <p className="text-[15px] text-[#1a0dab] font-medium leading-snug">
                         {selectedBlog.seoTitle || selectedBlog.title}
@@ -2895,6 +2955,124 @@ function AdminPanel() {
                 values={cb.budgetOptions}
                 onChange={(v) => chatbotSet({ budgetOptions: v })}
               />
+            </div>
+          </div>
+        )}
+
+        {/* TAB: REDIRECTS */}
+        {tab === 'redirects' && (
+          <div className="space-y-6">
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display font-bold text-xl text-forest">Redirects</h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSiteData((p) => ({
+                      ...p,
+                      redirects: [
+                        ...p.redirects,
+                        { id: `redir-${Date.now()}`, from: '/old-url', to: '/new-url', permanent: true },
+                      ],
+                    }))
+                  }
+                  className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Redirect
+                </button>
+              </div>
+              <p className="text-[11px] text-stone">
+                Rules run right after the page loads and apply to all visitors once deployed. For true CDN-level
+                301/302 redirects, copy the vercel.json block below into your vercel.json file.
+              </p>
+              {data.redirects.length === 0 ? (
+                <p className="text-sm text-stone">
+                  No redirects yet. Add one to map an old URL to a new one (e.g., /blog → /blogs).
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {data.redirects.map((rule) => (
+                    <div
+                      key={rule.id}
+                      className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-[1.5rem] bg-oat/55 border border-sage/10 p-2.5"
+                    >
+                      <input
+                        type="text"
+                        value={rule.from}
+                        onChange={(e) =>
+                          updateSiteData((p) => ({
+                            ...p,
+                            redirects: p.redirects.map((x) =>
+                              x.id === rule.id ? { ...x, from: e.target.value } : x
+                            ),
+                          }))
+                        }
+                        placeholder="/old-url"
+                        className="flex-1 px-3.5 py-2 rounded-full text-sm font-mono clay-input"
+                      />
+                      <ArrowRight className="w-4 h-4 text-stone shrink-0 hidden sm:block" />
+                      <input
+                        type="text"
+                        value={rule.to}
+                        onChange={(e) =>
+                          updateSiteData((p) => ({
+                            ...p,
+                            redirects: p.redirects.map((x) =>
+                              x.id === rule.id ? { ...x, to: e.target.value } : x
+                            ),
+                          }))
+                        }
+                        placeholder="/new-url or https://..."
+                        className="flex-1 px-3.5 py-2 rounded-full text-sm font-mono clay-input"
+                      />
+                      <select
+                        value={rule.permanent ? 'permanent' : 'temporary'}
+                        onChange={(e) =>
+                          updateSiteData((p) => ({
+                            ...p,
+                            redirects: p.redirects.map((x) =>
+                              x.id === rule.id ? { ...x, permanent: e.target.value === 'permanent' } : x
+                            ),
+                          }))
+                        }
+                        className="px-3 py-2 rounded-full text-xs clay-input"
+                      >
+                        <option value="permanent">Permanent (308)</option>
+                        <option value="temporary">Temporary (307)</option>
+                      </select>
+                      <DeleteButton
+                        withText={false}
+                        small
+                        onConfirm={() =>
+                          updateSiteData((p) => ({
+                            ...p,
+                            redirects: p.redirects.filter((x) => x.id !== rule.id),
+                          }))
+                        }
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-3">
+              <h2 className="font-display font-bold text-xl text-forest">vercel.json Export</h2>
+              <p className="text-sm text-stone">
+                Merge this block into your vercel.json (keep the existing "rewrites" key) for CDN-level redirects:
+              </p>
+              <pre className="rounded-[1.25rem] bg-forest text-cream text-[11px] leading-relaxed p-4 overflow-x-auto max-h-56">
+                {vercelRedirectsJson}
+              </pre>
+              <button
+                type="button"
+                onClick={handleCopyVercelRedirects}
+                className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold inline-flex items-center gap-2"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                Copy Block
+              </button>
             </div>
           </div>
         )}

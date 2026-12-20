@@ -47,6 +47,14 @@ export interface BlogPost {
   tags: string[];
   status?: 'published' | 'draft';
   scheduledDate?: string;
+  metaKeywords?: string;
+}
+
+export interface RedirectRule {
+  id: string;
+  from: string;
+  to: string;
+  permanent: boolean;
 }
 
 export interface TestimonialItem {
@@ -230,4 +238,5 @@ export interface SiteData {
   nav: SiteNav;
   footer: SiteFooter;
   copy: SiteCopy;
+  redirects: RedirectRule[];
 }
