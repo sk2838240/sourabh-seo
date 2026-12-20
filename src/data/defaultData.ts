@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  publishedAt: '2026-12-20T00:00:00.000Z',
+  publishedAt: '2026-12-20T05:50:00.000Z',
   hero: {
     badge: 'SEO Expert in Delhi · 6+ Years Experience',
     headlineLine1: 'Calm, durable',
@@ -11,8 +11,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       'Hi, I am Sourabh, a Strategic SEO Manager with 6+ years of experience leading SEO campaigns across travel, real estate, healthcare, and affiliate niches. I help brands earn compounding organic traffic, resilient rankings, and high-intent leads without gimmicks.',
     primaryCta: 'Hire Me',
     secondaryCta: 'Read SEO Insights',
-    portraitImage: '/images/sourabh-cutout.png',
-    portraitAlt: 'Sourabh SEO, SEO Expert in Delhi studio portrait placeholder',
+    portraitImage: '/images/hero-section.png',
+    portraitAlt: 'Sourabh, Strategic SEO Manager and SEO Expert in Delhi, portrait',
     floatingBadgeTop: 'Dec 2026 Core Ready',
     floatingBadgeBottom: 'Delhi NCR · India',
   },
@@ -24,8 +24,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
       'My approach blends clean technical fundamentals, human-first content architecture, local authority signals for Delhi NCR, and close tracking of Google algorithm updates, including the December 2026 core update, spam update, and official AI Search guidance.',
       'Currently, I lead SEO strategy at CDK Travels as SEO Manager. Before that, I served as SEO Team Leader at Digital Hikes and Senior SEO Executive/SEO Team Leader at Search Modifiers, where I led complete SEO strategy for 8+ client websites, managed and mentored teams of up to 9 executives across SEO, social media, ORM, and off-page, and handled website migrations with zero traffic loss. I also manage online reputation for high-profile brands, suppressing negative search results by ranking positive assets like microsites, profiles, and press releases.',
     ],
-    image: '/images/about-monochrome.png',
-    imageAlt: 'Minimalist monochrome SEO strategist workspace in New Delhi',
+    image: '/images/aboutimg.jpg',
+    imageAlt: 'Sourabh, SEO Expert in Delhi',
     credentialsPlaceholder: [
       '6+ Years Hands-On SEO Experience',
       'Masters of Commerce, IGNOU · B.Com, Delhi University',

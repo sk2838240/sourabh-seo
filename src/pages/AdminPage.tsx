@@ -1171,13 +1171,13 @@ function AdminPanel() {
 
               <div className="rounded-[2.25rem] clay-card-static p-6 space-y-3 text-xs text-stone">
                 <h3 className="font-display font-bold text-sm text-forest">
-                  Demo Image Size & Style Guide
+                  Image Size Guide
                 </h3>
                 <p>
-                  <strong className="text-forest">Hero Portrait:</strong> Background-free PNG, 1024×1024 (public/images/sourabh-cutout.png). Soft studio light, waist-up smile.
+                  <strong className="text-forest">Hero Portrait:</strong> Background-free PNG, 4:5 portrait (public/images/hero-section.png). Currently 800×1000.
                 </p>
                 <p>
-                  <strong className="text-forest">About Desk Photo:</strong> Black & White 4:3 PNG/JPG (public/images/about-monochrome.png). Minimalist warm contrast.
+                  <strong className="text-forest">About Photo:</strong> 4:3 photo (public/images/aboutimg.jpg). Currently 1200×900; also used as the blog author avatar.
                 </p>
                 <p>
                   <strong className="text-forest">Blog Banners:</strong> Color 16:10 JPG (public/images/blog-*.jpg). Swap paths directly in Site Content or Blogs CRUD.
@@ -2012,7 +2012,7 @@ function AdminPanel() {
                 label="Hero Portrait Image"
                 value={data.hero.portraitImage}
                 onChange={(v) => updateSiteData((p) => ({ ...p, hero: { ...p.hero, portraitImage: v } }))}
-                placeholder="/images/sourabh-cutout.png"
+                placeholder="/images/hero-section.png"
               />
             </div>
 
@@ -2075,7 +2075,7 @@ function AdminPanel() {
                 label="About Section Image"
                 value={data.about.image}
                 onChange={(v) => updateSiteData((p) => ({ ...p, about: { ...p.about, image: v } }))}
-                placeholder="/images/about-monochrome.png"
+                placeholder="/images/aboutimg.jpg"
               />
             </div>
 
