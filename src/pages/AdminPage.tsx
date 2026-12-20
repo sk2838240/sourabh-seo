@@ -29,6 +29,7 @@ import {
   Eye,
   LogOut,
   Save,
+  Rocket,
   GripVertical,
   Upload,
   Image as ImageIcon,
@@ -49,6 +50,8 @@ import { adminLogout, isAdminAuthenticated } from '../lib/adminAuth';
 import { getStoredWeb3FormsKey, storeWeb3FormsKey } from '../lib/formSubmit';
 import { livePosts } from '../lib/posts';
 import { stripHtml } from '../lib/sanitizeHtml';
+
+const PUBLISH_SECRET_STORAGE = 'sourabh_seo_publish_secret';
 
 type AdminTab =
   | 'overview'
@@ -819,6 +822,55 @@ function AdminPanel() {
 
   const [seoSaved, setSeoSaved] = useState(false);
 
+  const [publishSecret, setPublishSecret] = useState(() => {
+    try {
+      return localStorage.getItem(PUBLISH_SECRET_STORAGE) || '';
+    } catch {
+      return '';
+    }
+  });
+  const [publishing, setPublishing] = useState(false);
+  const [publishStatus, setPublishStatus] = useState<string | null>(null);
+  const [publishError, setPublishError] = useState<string | null>(null);
+
+  const handlePublish = async () => {
+    setPublishing(true);
+    setPublishStatus(null);
+    setPublishError(null);
+    try {
+      const res = await fetch('/api/publish', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-publish-secret': publishSecret.trim(),
+        },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json && json.ok) {
+        try {
+          localStorage.setItem(PUBLISH_SECRET_STORAGE, publishSecret.trim());
+        } catch {
+          // ignore storage errors
+        }
+        setPublishStatus(json.message || 'Published! Vercel is redeploying the live site now.');
+        showToast('Site data published to the live site.');
+      } else if (!json) {
+        setPublishError(
+          'Publish endpoint not available here. Open the deployed site (Vercel) and publish from there.'
+        );
+      } else {
+        setPublishError(json.message || 'Publish failed. Check the secret and try again.');
+      }
+    } catch {
+      setPublishError(
+        'Could not reach the publish endpoint. This button works on the deployed site (Vercel).'
+      );
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   const vercelRedirectsJson = useMemo(() => {
     const items = data.redirects
       .filter((r) => r.from.trim() && r.to.trim())
@@ -1046,6 +1098,41 @@ function AdminPanel() {
                     )}
                     {copiedKey === 'site-data-json' ? 'Copied' : 'Copy JSON'}
                   </button>
+                </div>
+                <div className="pt-3 border-t border-sage/10 space-y-2.5">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="password"
+                      value={publishSecret}
+                      onChange={(e) => setPublishSecret(e.target.value)}
+                      placeholder="Publish secret (set as PUBLISH_SECRET in Vercel)"
+                      autoComplete="off"
+                      className="flex-1 px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                    <button
+                      type="button"
+                      onClick={handlePublish}
+                      disabled={publishing || !publishSecret.trim()}
+                      className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50 shrink-0"
+                    >
+                      <Rocket className="w-3.5 h-3.5" />
+                      {publishing ? 'Publishing...' : 'Publish to Live Site'}
+                    </button>
+                  </div>
+                  {publishStatus && (
+                    <p className="text-xs font-semibold text-sage-deep bg-sage-mist rounded-[1.25rem] px-4 py-3">
+                      {publishStatus}
+                    </p>
+                  )}
+                  {publishError && (
+                    <p className="text-xs font-semibold text-[#a04120] bg-terra-soft rounded-[1.25rem] px-4 py-3">
+                      {publishError}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-stone">
+                    Publishing commits your current data to GitHub; Vercel then redeploys the live site so every
+                    visitor sees the changes (about 1-2 minutes).
+                  </p>
                 </div>
               </div>
             </div>

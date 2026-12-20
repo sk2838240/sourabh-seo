@@ -11,7 +11,9 @@ import {
 } from '../types/site';
 import { DEFAULT_SITE_DATA } from '../data/defaultData';
 
-const STORAGE_KEY = 'sourabh_seo_site_data_v4';
+const STORAGE_KEY = 'sourabh_seo_site_data_v5';
+const LEGACY_STORAGE_KEYS = ['sourabh_seo_site_data_v4', 'sourabh_seo_site_data_v3'];
+const ADMIN_SESSION_KEY = 'sourabh_seo_admin_session_v1';
 const POPUP_DISMISSED_KEY = 'sourabh_seo_popup_dismissed_session';
 
 export interface SeoHealthResult {
@@ -68,9 +70,30 @@ function mergeCopy(saved: Partial<SiteCopy> | undefined): SiteCopy {
 
 function loadInitialData(): SiteData {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw && localStorage.getItem(ADMIN_SESSION_KEY) === 'active') {
+      // One-time rescue: carry the admin's unpublished edits forward from older storage keys
+      const legacy = LEGACY_STORAGE_KEYS.map((key) => localStorage.getItem(key)).find(Boolean);
+      if (legacy) {
+        raw = legacy;
+        localStorage.setItem(STORAGE_KEY, legacy);
+      }
+    }
     if (!raw) return DEFAULT_SITE_DATA;
     const parsed = JSON.parse(raw) as Partial<SiteData>;
+    if (!parsed.publishedAt) {
+      // Legacy copies predate versioning; treat them as current so edits survive
+      parsed.publishedAt = DEFAULT_SITE_DATA.publishedAt;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+    // A newer published snapshot (shipped in the site code) always wins over this browser's copy
+    if (parsed.publishedAt < DEFAULT_SITE_DATA.publishedAt) {
+      return DEFAULT_SITE_DATA;
+    }
     const parsedNav = parsed.nav;
     const parsedFooter = parsed.footer;
     return {

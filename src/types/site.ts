@@ -224,6 +224,7 @@ export interface SiteFooter {
 }
 
 export interface SiteData {
+  publishedAt: string;
   hero: HeroContent;
   about: AboutContent;
   stats: StatItem[];

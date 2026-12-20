@@ -1,6 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
+  publishedAt: '2026-12-20T00:00:00.000Z',
   hero: {
     badge: 'SEO Expert in Delhi · 6+ Years Experience',
     headlineLine1: 'Calm, durable',
