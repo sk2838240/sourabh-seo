@@ -11,7 +11,7 @@ import {
 } from '../types/site';
 import { DEFAULT_SITE_DATA } from '../data/defaultData';
 
-const STORAGE_KEY = 'sourabh_seo_site_data_v3';
+const STORAGE_KEY = 'sourabh_seo_site_data_v4';
 const POPUP_DISMISSED_KEY = 'sourabh_seo_popup_dismissed_session';
 
 export interface SeoHealthResult {

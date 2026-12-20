@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://sourabhseo.example/sitemap.xml
+Sitemap: https://sourabh-seo.vercel.app/sitemap.xml
