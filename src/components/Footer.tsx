@@ -17,17 +17,8 @@ export function Footer() {
             {/* Brand column */}
             <div className="md:col-span-5">
               <Link to="/" className="inline-flex items-center gap-3 mb-4 group">
-                <div className="w-11 h-11 rounded-full bg-sage flex items-center justify-center shadow-lg">
-                  <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
-                    <path
-                      d="M9 21C9 21 11 12 22 10C22 10 21 21 12 22"
-                      stroke="#FBF9F5"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path d="M9 21L17 14" stroke="#D47A53" strokeWidth="2.4" strokeLinecap="round" />
-                  </svg>
+                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-lg overflow-hidden">
+                  <img src="/images/fav.png" alt="" className="w-7 h-7 object-contain" />
                 </div>
                 <div>
                   <span className="font-display font-bold text-xl text-white block leading-none">

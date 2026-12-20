@@ -36,16 +36,8 @@ export function AdminLoginPage() {
         className="w-full max-w-md rounded-[2.5rem] clay-card-static p-8 sm:p-10"
       >
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-14 h-14 rounded-full bg-sage flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(47,102,82,0.6)] mb-4">
-            <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none">
-              <path
-                d="M9 21C9 21 11 12 22 10C22 10 21 21 12 22"
-                stroke="#FBF9F5"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <path d="M9 21L17 14" stroke="#D47A53" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
+          <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(47,102,82,0.6)] mb-4 overflow-hidden">
+            <img src="/images/fav.png" alt="" className="w-9 h-9 object-contain" />
           </div>
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-forest">Admin Login</h1>
           <p className="text-sm text-stone mt-1.5">Sign in to manage the Sourabh SEO website content.</p>

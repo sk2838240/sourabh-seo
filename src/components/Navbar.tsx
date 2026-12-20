@@ -38,17 +38,8 @@ export function Navbar() {
             className="flex items-center gap-2.5 pl-1.5 group focus:outline-none"
             aria-label={`${data.seo.siteName} Home`}
           >
-            <div className="w-9 h-9 rounded-full bg-sage flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(47,102,82,0.55),inset_0_1px_1px_rgba(255,255,255,0.3)] group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none">
-                <path
-                  d="M9 21C9 21 11 12 22 10C22 10 21 21 12 22"
-                  stroke="#FBF9F5"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path d="M9 21L17 14" stroke="#D47A53" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
+            <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(47,102,82,0.55)] group-hover:scale-105 transition-transform overflow-hidden">
+              <img src="/images/fav.png" alt="" className="w-6 h-6 object-contain" />
             </div>
             <div className="leading-tight">
               <span className="font-display font-bold text-[15px] sm:text-base text-forest block tracking-tight">
