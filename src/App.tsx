@@ -18,6 +18,15 @@ const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default:
 const BulkUrlOpenerPage = lazy(() =>
   import('./pages/BulkUrlOpenerPage').then((m) => ({ default: m.BulkUrlOpenerPage }))
 );
+const OgTagsGeneratorPage = lazy(() =>
+  import('./pages/OgTagsGeneratorPage').then((m) => ({ default: m.OgTagsGeneratorPage }))
+);
+const KeywordCannibalizationPage = lazy(() =>
+  import('./pages/KeywordCannibalizationPage').then((m) => ({ default: m.KeywordCannibalizationPage }))
+);
+const HreflangGeneratorPage = lazy(() =>
+  import('./pages/HreflangGeneratorPage').then((m) => ({ default: m.HreflangGeneratorPage }))
+);
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const AdminLoginPage = lazy(() =>
   import('./pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
@@ -101,6 +110,9 @@ function AppShell() {
                 <Route path="/blogs/:slug" element={<BlogPostPage />} />
                 <Route path="/tools" element={<ToolsPage />} />
                 <Route path="/tool/bulk-url-opener" element={<BulkUrlOpenerPage />} />
+              <Route path="/tool/og-tags-generator" element={<OgTagsGeneratorPage />} />
+              <Route path="/tool/keyword-cannibalization-checker" element={<KeywordCannibalizationPage />} />
+              <Route path="/tool/hreflang-tag-generator" element={<HreflangGeneratorPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/hire-me" element={<HireMePage />} />
                 <Route path="/admin/login" element={<AdminLoginPage />} />

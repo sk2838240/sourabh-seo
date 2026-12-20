@@ -257,6 +257,59 @@ export function ToolsPage() {
               </Link>
             </div>
 
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-forest">OG Tags Generator</h3>
+                <p className="text-sm text-stone mt-1.5 max-w-xl">
+                  Build Open Graph and Twitter card meta tags with a live social preview. Free og tag generator that
+                  runs entirely in your browser.
+                </p>
+              </div>
+              <Link
+                to="/tool/og-tags-generator"
+                className="px-6 py-3 rounded-full clay-btn-primary text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
+              >
+                Open the Tool
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-forest">
+                  Keyword Cannibalization Checker
+                </h3>
+                <p className="text-sm text-stone mt-1.5 max-w-xl">
+                  Upload a Search Console CSV to find keywords where your own pages compete against each other.
+                  Processed privately in your browser, never uploaded.
+                </p>
+              </div>
+              <Link
+                to="/tool/keyword-cannibalization-checker"
+                className="px-6 py-3 rounded-full clay-btn-primary text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
+              >
+                Open the Tool
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-forest">Hreflang Tag Generator</h3>
+                <p className="text-sm text-stone mt-1.5 max-w-xl">
+                  Generate validated hreflang alternate language tags with x-default support for multilingual sites.
+                  Copy-ready output in one click.
+                </p>
+              </div>
+              <Link
+                to="/tool/hreflang-tag-generator"
+                className="px-6 py-3 rounded-full clay-btn-primary text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
+              >
+                Open the Tool
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
             <FreeToolCard
               title="SERP Snippet Previewer"
               desc="See exactly how your title and meta description will look in Google search results, on both desktop and mobile."

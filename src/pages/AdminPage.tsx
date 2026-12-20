@@ -711,7 +711,17 @@ function AdminPanel() {
   const sitemapXml = useMemo(() => {
     const base = data.seo.baseUrl.replace(/\/$/, '');
     const today = new Date().toISOString().slice(0, 10);
-    const staticUrls = ['/', '/blogs', '/contact', '/hire-me', '/tools', '/tool/bulk-url-opener'];
+    const staticUrls = [
+      '/',
+      '/blogs',
+      '/contact',
+      '/hire-me',
+      '/tools',
+      '/tool/bulk-url-opener',
+      '/tool/og-tags-generator',
+      '/tool/keyword-cannibalization-checker',
+      '/tool/hreflang-tag-generator',
+    ];
     const blogUrls = livePosts(data.blogs).map((b) => ({
       loc: `${base}/blogs/${b.slug}`,
       lastmod: b.updatedDate || b.date || today,
@@ -1535,7 +1545,7 @@ function AdminPanel() {
               <div className="rounded-[2rem] clay-card-static p-5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display font-bold text-sm text-forest">
-                    Dynamic sitemap.xml ({livePosts(data.blogs).length + 6} URLs)
+                    Dynamic sitemap.xml ({livePosts(data.blogs).length + 9} URLs)
                   </h3>
                   <button
                     type="button"

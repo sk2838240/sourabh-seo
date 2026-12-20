@@ -27,7 +27,22 @@
   </url>
   <url>
     <loc>https://sourabh-seo.vercel.app/tool/bulk-url-opener</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sourabh-seo.vercel.app/tool/og-tags-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sourabh-seo.vercel.app/tool/keyword-cannibalization-checker</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sourabh-seo.vercel.app/tool/hreflang-tag-generator</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
