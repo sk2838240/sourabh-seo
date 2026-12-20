@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-20T07:04:57.865Z",
+  "publishedAt": "2026-12-20T07:30:00.000Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -12,7 +12,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     "secondaryCta": "Read SEO Insights",
     "portraitImage": "/images/hero-section.png",
     "portraitAlt": "Sourabh, Strategic SEO Manager and SEO Expert in Delhi, portrait",
-    "floatingBadgeTop": "Dec 2026 Core Ready",
+    "floatingBadgeTop": "SEO That Survives Updates",
     "floatingBadgeBottom": "Delhi NCR · India"
   },
   "about": {
