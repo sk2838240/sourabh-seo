@@ -132,7 +132,7 @@ export function HomePage() {
                 href={data.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full text-sm font-semibold text-sage-deep hover:text-sage transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0A66C2] text-white text-sm font-semibold shadow-[0_14px_30px_-12px_rgba(10,102,194,0.5)] hover:-translate-y-0.5 hover:brightness-110 transition-all"
               >
                 <Linkedin className="w-4 h-4" />
                 LinkedIn
