@@ -198,9 +198,9 @@ export function ToolsPage() {
   return (
     <div className="pt-28 sm:pt-32 pb-20 px-4 sm:px-6 min-h-screen">
       <SeoHead
-        title="Tools I Use: My 2026 SEO Stack"
-        description="The exact SEO tool stack Sourabh uses for keyword research, technical audits, Core Web Vitals, analytics, and reputation work: Semrush, Ahrefs, Screaming Frog, GSC, GA4, and more."
-        keywords="free seo tools, online seo tools, bulk url opener, serp preview tool, schema generator, keyword density checker, robots txt analyzer"
+        title="Free SEO Tools I Built & My Working Stack"
+        description="Seven free SEO tools built from scratch by Sourabh: bulk URL opener, SERP snippet previewer, HTML analyzer, schema generator, keyword density checker and more, plus the professional stack behind every engagement."
+        keywords="free seo tools, seo tools i built, online seo tools, bulk url opener, serp preview tool, schema generator, keyword density checker, robots txt analyzer"
         canonicalPath="/tools"
       />
 
@@ -209,77 +209,30 @@ export function ToolsPage() {
         <div className="max-w-2xl mx-auto text-center mb-14">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-mist text-sage-deep text-xs font-semibold mb-4">
             <Wrench className="w-3.5 h-3.5" />
-            My Working Stack
+            Free Tools & My Stack
           </span>
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-forest leading-tight">
-            Tools I use to rank, audit & report
+            Free SEO Tools I Built & My Working Stack
           </h1>
           <p className="text-stone mt-4 text-base leading-relaxed">
-            Every engagement runs on this stack. No mystery tools, no vanity dashboards: each one earns its place by
-            answering a real question about rankings, technical health, speed, or visitor behavior. Below, you also get
-            six free browser-based SEO tools you can use on any project.
+            Start with seven browser-based SEO tools I designed and built from scratch: free, private, and usable on
+            any project. Below them, the exact professional stack every client engagement of mine runs on.
           </p>
         </div>
 
-        {/* Categories */}
-        <div className="space-y-14">
-          {CATEGORIES.map((cat) => (
-            <section key={cat.title}>
-              <div className="mb-6">
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-forest">{cat.title}</h2>
-                <p className="text-sm text-stone mt-1.5 max-w-2xl">{cat.blurb}</p>
-              </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {cat.tools.map((tool, idx) => {
-                  const Icon = tool.icon;
-                  return (
-                    <motion.a
-                      key={tool.name}
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-40px' }}
-                      transition={{ delay: idx * 0.04, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="rounded-[2rem] clay-card-static p-6 flex flex-col gap-3 group hover:-translate-y-1 transition-transform"
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="w-11 h-11 rounded-2xl bg-sage-mist flex items-center justify-center text-sage">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span
-                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${pricingStyles[tool.pricing]}`}
-                        >
-                          {tool.pricing}
-                        </span>
-                      </div>
-                      <h3 className="font-display font-bold text-lg text-forest flex items-center gap-1.5">
-                        {tool.name}
-                        <ExternalLink className="w-3.5 h-3.5 text-stone opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </h3>
-                      <p className="text-sm text-stone leading-relaxed">{tool.desc}</p>
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        {/* Free Tools */}
-        <section className="mt-16">
+        {/* Tools I Built (free, browser-based) */}
+        <section className="mb-16">
           <div className="mb-8 text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terra-soft text-[#a04120] text-xs font-semibold mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               Free & Open to Everyone
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-forest leading-tight">
-              Free SEO Tools
+              Tools I Built
             </h2>
             <p className="text-stone mt-3 text-base leading-relaxed">
-              No signup, no paywall, nothing uploaded. Every tool below runs entirely in your browser. Bookmark the ones
-              you like and use them on any client project.
+              Every tool here is designed and built by me, from scratch. They run entirely in your browser: no
+              signup, no paywall, nothing uploaded. Bookmark your favorites and use them on any project.
             </p>
           </div>
 
@@ -347,6 +300,63 @@ export function ToolsPage() {
             </FreeToolCard>
           </div>
         </section>
+
+        {/* My Working Stack */}
+        <section className="mb-10">
+          <div className="max-w-2xl">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-forest">My Working Stack</h2>
+            <p className="text-sm text-stone mt-1.5 leading-relaxed">
+              Every engagement runs on this stack. No mystery tools, no vanity dashboards: each one earns its place by
+              answering a real question about rankings, technical health, speed, or visitor behavior.
+            </p>
+          </div>
+        </section>
+
+        {/* Categories */}
+        <div className="space-y-14">
+          {CATEGORIES.map((cat) => (
+            <section key={cat.title}>
+              <div className="mb-6">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-forest">{cat.title}</h2>
+                <p className="text-sm text-stone mt-1.5 max-w-2xl">{cat.blurb}</p>
+              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {cat.tools.map((tool, idx) => {
+                  const Icon = tool.icon;
+                  return (
+                    <motion.a
+                      key={tool.name}
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-40px' }}
+                      transition={{ delay: idx * 0.04, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="rounded-[2rem] clay-card-static p-6 flex flex-col gap-3 group hover:-translate-y-1 transition-transform"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="w-11 h-11 rounded-2xl bg-sage-mist flex items-center justify-center text-sage">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${pricingStyles[tool.pricing]}`}
+                        >
+                          {tool.pricing}
+                        </span>
+                      </div>
+                      <h3 className="font-display font-bold text-lg text-forest flex items-center gap-1.5">
+                        {tool.name}
+                        <ExternalLink className="w-3.5 h-3.5 text-stone opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </h3>
+                      <p className="text-sm text-stone leading-relaxed">{tool.desc}</p>
+                    </motion.a>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
 
         {/* CTA */}
         <div className="mt-16 rounded-[2.5rem] bg-sage-mist border border-sage/15 p-8 sm:p-10 text-center max-w-3xl mx-auto">
