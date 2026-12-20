@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-20T06:58:31.056Z",
+  "publishedAt": "2026-12-20T07:04:57.865Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -21,7 +21,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     "paragraphs": [
       "Welcome! I am Sourabh, a Strategic SEO Manager with 6+ years of experience leading multi-industry SEO campaigns across travel, real estate, healthcare, and affiliate niches. I help founders, local Delhi businesses, and growing teams turn organic search into a calm, predictable acquisition channel.",
       "My approach blends clean technical fundamentals, human-first content architecture, local authority signals for Delhi NCR, and close tracking of Google algorithm updates, including the December 2026 core update, spam update, and official AI Search guidance.",
-      "Currently, I lead SEO strategy at CDK Travels as SEO Manager. Before that, I served as SEO Team Leader at Digital Hikes and Senior SEO Executive/SEO Team Leader at Search Modifiers, where I led complete SEO strategy for 8+ client websites, managed and mentored teams of up to 9 executives across SEO, social media, ORM, and off-page, and handled website migrations with zero traffic loss. I also manage online reputation for high-profile brands, suppressing negative search results by ranking positive assets like microsites, profiles, and press releases."
+      "Currently, I work as an SEO Manager at Search Modifiers, leading SEO & ORM strategies for 15+ client websites across multiple industries. Previously, I served as SEO Team Leader at CDK Travels and Senior SEO Executive/SEO Team Leader at Digital Hikes, where I managed teams of up to 8 executives, scaled affiliate websites to generate $15,000+ monthly revenue, and improved organic visibility. I also specialize in technical SEO, website migrations, and managing ORM campaigns for high-profile brands through positive asset ranking and negative search result suppression."
     ],
     "image": "/images/aboutimg.jpg",
     "imageAlt": "Sourabh, SEO Expert in Delhi",
