@@ -191,7 +191,7 @@ export function ScrollPopup() {
                   className="w-full py-3 rounded-full clay-btn-primary text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
-                  {sending ? 'Sending...' : 'Send Details'}
+                  {sending ? 'Sending...' : data.popup.buttonLabel}
                 </button>
               </form>
             )}

@@ -208,16 +208,16 @@ export function BlogPostPage() {
                 <div className="rounded-[2rem] bg-sage-mist p-6 border border-sage/15">
                   <Sparkles className="w-5 h-5 text-sage mb-2.5" />
                   <h3 className="font-display font-bold text-base text-forest mb-2">
-                    Need help adapting to recent Google updates?
+                    {data.copy.blogSidebarCtaHeading}
                   </h3>
                   <p className="text-xs text-stone leading-relaxed mb-4">
-                    Book a calm, diagnostic SEO audit tailored to your website and Delhi or global audience.
+                    {data.copy.blogSidebarCtaText}
                   </p>
                   <Link
                     to="/hire-me"
                     className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold"
                   >
-                    Hire Sourabh SEO
+                    {data.copy.blogSidebarCtaButton}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

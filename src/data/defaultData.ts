@@ -564,6 +564,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     delaySeconds: 5,
     message: "wanna connect or hire me? Here's my linkedin or fill your details.",
     subMessage: 'No spam, just a friendly reply about your SEO goals and next steps.',
+    buttonLabel: 'Send Details',
   },
   nav: {
     brandSubtext: 'A SEO Professional',
@@ -588,5 +589,103 @@ export const DEFAULT_SITE_DATA: SiteData = {
       { id: 'fnav-hireme', label: 'Hire Me', path: '/hire-me' },
       { id: 'fnav-tools', label: 'Tools I Use', path: '/tools' },
     ],
+  },
+  copy: {
+    servicesHeading: 'Thoughtful SEO services tailored for Delhi NCR & growing brands',
+    servicesSubtext:
+      'Clean technical foundations, human-first content, local authority, and calm protection across every Google update.',
+    processHeading: 'A calm, transparent 4-step SEO rhythm',
+    processSteps: [
+      {
+        id: 'step-1',
+        title: 'Calm Discovery & Audit',
+        desc: 'We review your website health, Search Console data, Delhi local visibility, and impact from recent Google updates.',
+      },
+      {
+        id: 'step-2',
+        title: 'Clear 90-Day Roadmap',
+        desc: 'No jargon-filled PDFs, just a prioritized plan linking technical fixes, content gaps, and high-intent keywords.',
+      },
+      {
+        id: 'step-3',
+        title: 'Thoughtful Execution',
+        desc: 'On-page polish, schema markup, helpful content clusters, Google Business Profile care, and internal link flow.',
+      },
+      {
+        id: 'step-4',
+        title: 'Compound & Protect',
+        desc: 'Transparent monthly updates tracking leads, rankings, AI Overview impressions, and algorithm resilience.',
+      },
+    ],
+    blogsHeading: 'Latest SEO guides & December 2026 analysis',
+    testimonialsHeading: 'Built for long-term partnerships',
+    testimonialsBadge: 'Client Notes',
+    faqsHeading: 'Questions clients ask before we begin',
+    finalCtaHeading: 'Ready to build calm, compounding rankings in Delhi & beyond?',
+    finalCtaText:
+      "Let's talk about your website, recent Google update impact, or long-term SEO roadmap. No pressure, just honest advice.",
+    contactHeading: "Let's have a calm, honest chat about your SEO",
+    contactTopics: [
+      'SEO Strategy Inquiry',
+      'Local SEO in Delhi NCR',
+      'December 2026 Core / Spam Update Recovery',
+      'Technical SEO Audit',
+      'AI Overviews & Content Optimization',
+      'Collaboration / Speaking',
+    ],
+    hireMeHeading: 'Hire an SEO Expert in Delhi who treats your site like their own',
+    hireMeTrustPoints: [
+      {
+        id: 'trust-1',
+        title: 'Zero Black-Hat Risk',
+        desc: '100% aligned with official Google Search Central & spam guidelines.',
+      },
+      {
+        id: 'trust-2',
+        title: 'Direct Senior Attention',
+        desc: 'Work directly with Sourabh. No disappearing account managers.',
+      },
+      {
+        id: 'trust-3',
+        title: 'Calm Monthly Clarity',
+        desc: 'Readable updates focused on revenue, calls, and qualified rankings.',
+      },
+    ],
+    hireMeBriefHeading: 'Tell me about your website & goals',
+    blogsPageHeading: 'Insights on Google Updates & Calm Organic Growth',
+    blogCategories: ['Google Updates', 'Technical SEO', 'Local SEO', 'AI Search', 'Content Strategy'],
+    blogSidebarCtaHeading: 'Need help adapting to recent Google updates?',
+    blogSidebarCtaText: 'Book a calm, diagnostic SEO audit tailored to your website and Delhi or global audience.',
+    blogSidebarCtaButton: 'Hire Sourabh SEO',
+    chatbot: {
+      headerTitle: "Sourabh's SEO Assistant",
+      headerSubtitle: "Quick business intake · Sent to Sourabh's inbox",
+      welcome:
+        "Hi there! 👋 I'm Sourabh's SEO Assistant. I'll ask a few quick, comfy questions about your business so Sourabh can reply with tailored ideas.",
+      askName: 'First up, what is your name?',
+      restartIntro: "Fresh start! 👋 Let's gather a few quick details about you and your business.",
+      askBusiness:
+        'Nice to meet you, {name}! What\'s your business name and website URL (or type "No website yet")?',
+      askLocation: 'Where is your business mainly based or targeting customers?',
+      askGoal: "What is your #1 SEO goal right now? Tap an option or type your own:",
+      askBudget: 'Roughly what investment range feels comfortable for your project?',
+      askEmail: "Awesome! Almost done. What's the best email address for Sourabh to reach you?",
+      askPhone: 'And your phone or WhatsApp number? (Or type "Skip")',
+      confirmTemplate:
+        'Perfect! Ready to send your details to {site} by email? Review below and hit "Send to Sourabh".',
+      successTemplate:
+        'Thank you, {name}! 🎉 Your business & contact summary has been prepared and sent to Sourabh.',
+      sendButton: 'Send to Sourabh by Email',
+      whatsappButton: 'Also send on WhatsApp',
+      goalOptions: [
+        'Local SEO in Delhi NCR',
+        'Traffic & Lead Growth',
+        'Dec 2026 Core/Spam Recovery',
+        'Technical SEO Audit',
+        'AI Overviews Visibility',
+      ],
+      budgetOptions: ['Exploring / Just Need Audit', '₹20k – ₹40k / month', '₹40k – ₹75k / month', '₹75k+ / Custom Scope'],
+      locationOptions: ['Delhi NCR', 'Rest of India', 'International'],
+    },
   },
 };

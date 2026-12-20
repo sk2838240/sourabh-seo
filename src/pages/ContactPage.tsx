@@ -22,7 +22,7 @@ export function ContactPage() {
     email: '',
     phone: '',
     website: '',
-    topic: 'SEO Strategy Inquiry',
+    topic: data.copy.contactTopics[0] ?? '',
     message: '',
   });
   const [sending, setSending] = useState(false);
@@ -47,7 +47,7 @@ export function ContactPage() {
     setSending(false);
     setStatus({ ok: res.ok, msg: res.message });
     if (res.ok) {
-      setForm({ name: '', email: '', phone: '', website: '', topic: 'SEO Strategy Inquiry', message: '' });
+      setForm({ name: '', email: '', phone: '', website: '', topic: data.copy.contactTopics[0] ?? '', message: '' });
     }
   };
 
@@ -65,7 +65,7 @@ export function ContactPage() {
             Contact Now
           </span>
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-forest leading-tight">
-            Let’s have a calm, honest chat about your SEO
+            {data.copy.contactHeading}
           </h1>
           <p className="text-stone mt-4 text-base">
             All contact details below are managed from the Admin Panel. Pick the channel that suits you best.
@@ -232,12 +232,9 @@ export function ContactPage() {
                   onChange={(e) => setForm({ ...form, topic: e.target.value })}
                   className="w-full px-4 py-3 rounded-full text-sm clay-input"
                 >
-                  <option>SEO Strategy Inquiry</option>
-                  <option>Local SEO in Delhi NCR</option>
-                  <option>December 2026 Core / Spam Update Recovery</option>
-                  <option>Technical SEO Audit</option>
-                  <option>AI Overviews & Content Optimization</option>
-                  <option>Collaboration / Speaking</option>
+                  {data.copy.contactTopics.map((topic) => (
+                    <option key={topic}>{topic}</option>
+                  ))}
                 </select>
               </div>
 

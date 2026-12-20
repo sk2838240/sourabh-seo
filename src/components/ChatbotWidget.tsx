@@ -34,23 +34,6 @@ const INITIAL_LEAD: LeadData = {
   contactPhone: '',
 };
 
-const GOAL_OPTIONS = [
-  'Local SEO in Delhi NCR',
-  'Traffic & Lead Growth',
-  'Dec 2026 Core/Spam Recovery',
-  'Technical SEO Audit',
-  'AI Overviews Visibility',
-];
-
-const BUDGET_OPTIONS = [
-  'Exploring / Just Need Audit',
-  '₹20k – ₹40k / month',
-  '₹40k – ₹75k / month',
-  '₹75k+ / Custom Scope',
-];
-
-const LOCATION_OPTIONS = ['Delhi NCR', 'Rest of India', 'International'];
-
 interface ChatbotWidgetProps {
   open: boolean;
   onClose: () => void;
@@ -58,6 +41,7 @@ interface ChatbotWidgetProps {
 
 export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
   const { data } = useSite();
+  const cb = data.copy.chatbot;
   const [step, setStep] = useState<StepKey>('name');
   const [lead, setLead] = useState<LeadData>(INITIAL_LEAD);
   const [input, setInput] = useState('');
@@ -68,12 +52,12 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
     {
       id: 'welcome-1',
       sender: 'bot',
-      text: "Hi there! 👋 I'm Sourabh's SEO Assistant. I'll ask a few quick, comfy questions about your business so Sourabh can reply with tailored ideas.",
+      text: cb.welcome,
     },
     {
       id: 'welcome-2',
       sender: 'bot',
-      text: 'First up, what is your name?',
+      text: cb.askName,
     },
   ]);
 
@@ -103,12 +87,12 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
       {
         id: `w1-${Date.now()}`,
         sender: 'bot',
-        text: "Fresh start! 👋 Let's gather a few quick details about you and your business.",
+        text: cb.restartIntro,
       },
       {
         id: `w2-${Date.now()}`,
         sender: 'bot',
-        text: 'What is your name?',
+        text: cb.askName,
       },
     ]);
   };
@@ -137,7 +121,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
         id: `done-${Date.now()}`,
         sender: 'bot',
         text: res.ok
-          ? `Thank you, ${finalLead.name}! 🎉 Your business & contact summary has been prepared and sent to Sourabh.`
+          ? cb.successTemplate.replace('{name}', finalLead.name)
           : `Oops! ${res.message}`,
       },
     ]);
@@ -153,25 +137,22 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
 
     if (step === 'name') {
       setLead((p) => ({ ...p, name: value }));
-      pushBot(
-        `Nice to meet you, ${value}! What's your business name and website URL (or type "No website yet")?`,
-        'business'
-      );
+      pushBot(cb.askBusiness.replace('{name}', value), 'business');
     } else if (step === 'business') {
       setLead((p) => ({ ...p, business: value }));
-      pushBot('Where is your business mainly based or targeting customers?', 'location');
+      pushBot(cb.askLocation, 'location');
     } else if (step === 'location') {
       setLead((p) => ({ ...p, location: value }));
-      pushBot('What is your #1 SEO goal right now? Tap an option or type your own:', 'goal');
+      pushBot(cb.askGoal, 'goal');
     } else if (step === 'goal') {
       setLead((p) => ({ ...p, goal: value }));
-      pushBot('Roughly what investment range feels comfortable for your project?', 'budget');
+      pushBot(cb.askBudget, 'budget');
     } else if (step === 'budget') {
       setLead((p) => ({ ...p, budget: value }));
-      pushBot("Awesome! Almost done. What's the best email address for Sourabh to reach you?", 'contactEmail');
+      pushBot(cb.askEmail, 'contactEmail');
     } else if (step === 'contactEmail') {
       setLead((p) => ({ ...p, contactEmail: value }));
-      pushBot('And your phone or WhatsApp number? (Or type "Skip")', 'contactPhone');
+      pushBot(cb.askPhone, 'contactPhone');
     } else if (step === 'contactPhone') {
       const updated = { ...lead, contactPhone: value };
       setLead(updated);
@@ -183,7 +164,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
           {
             id: `summary-${Date.now()}`,
             sender: 'bot',
-            text: `Perfect! Ready to send your details to ${data.seo.siteName} by email? Review below and hit "Send to Sourabh".`,
+            text: cb.confirmTemplate.replace('{site}', data.seo.siteName),
           },
         ]);
         setStep('confirm');
@@ -220,8 +201,8 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#4ADE80] border-2 border-sage-deep" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-sm leading-tight">Sourabh’s SEO Assistant</h3>
-                <p className="text-[11px] text-white/75">Quick business intake · Sent to Sourabh&apos;s inbox</p>
+                <h3 className="font-display font-bold text-sm leading-tight">{cb.headerTitle}</h3>
+                <p className="text-[11px] text-white/75">{cb.headerSubtitle}</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -281,7 +262,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
             {/* Quick reply pills */}
             {!typing && step === 'location' && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {LOCATION_OPTIONS.map((opt) => (
+                {cb.locationOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -296,7 +277,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
 
             {!typing && step === 'goal' && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {GOAL_OPTIONS.map((opt) => (
+                {cb.goalOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -311,7 +292,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
 
             {!typing && step === 'budget' && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {BUDGET_OPTIONS.map((opt) => (
+                {cb.budgetOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -341,7 +322,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
                   className="mt-2 w-full py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  {sending ? 'Sending...' : 'Send to Sourabh by Email'}
+                  {sending ? 'Sending...' : cb.sendButton}
                 </button>
               </div>
             )}
@@ -361,7 +342,7 @@ export function ChatbotWidget({ open, onClose }: ChatbotWidgetProps) {
                     className="flex-1 py-2 rounded-full bg-[#25D366] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm hover:brightness-105"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    Also send on WhatsApp
+                    {cb.whatsappButton}
                   </a>
                 </div>
               </div>

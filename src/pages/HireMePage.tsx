@@ -6,6 +6,8 @@ import { SeoHead } from '../components/SeoHead';
 import { submitToFormSubmit } from '../lib/formSubmit';
 import { safeHtmlProps } from '../lib/sanitizeHtml';
 
+const TRUST_ICONS = [ShieldCheck, Users, Clock];
+
 export function HireMePage() {
   const { data } = useSite();
   const [selectedPkg, setSelectedPkg] = useState(
@@ -74,10 +76,10 @@ export function HireMePage() {
             Work Together
           </span>
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-forest leading-tight">
-            Hire an SEO Expert in Delhi who treats your site like their own
+            {data.copy.hireMeHeading}
           </h1>
           <p className="text-stone mt-4 text-base">
-            Simple, flexible engagement options. Pricing below uses editable placeholders. Customize rates and deliverables inside the Admin Panel anytime.
+            Simple, flexible engagement options. Rates and deliverables are customizable inside the Admin Panel anytime.
           </p>
         </div>
 
@@ -145,33 +147,20 @@ export function HireMePage() {
 
         {/* Why strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
-          {[
-            {
-              icon: ShieldCheck,
-              title: 'Zero Black-Hat Risk',
-              desc: '100% aligned with official Google Search Central & spam guidelines.',
-            },
-            {
-              icon: Users,
-              title: 'Direct Senior Attention',
-              desc: 'Work directly with Sourabh. No disappearing account managers.',
-            },
-            {
-              icon: Clock,
-              title: 'Calm Monthly Clarity',
-              desc: 'Readable updates focused on revenue, calls, and qualified rankings.',
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-[1.75rem] bg-sage-mist p-5 flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-white text-sage flex items-center justify-center shrink-0 shadow-sm">
-                <item.icon className="w-5 h-5" />
+          {data.copy.hireMeTrustPoints.map((item, idx) => {
+            const Icon = TRUST_ICONS[idx % TRUST_ICONS.length];
+            return (
+              <div key={item.id} className="rounded-[1.75rem] bg-sage-mist p-5 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-white text-sage flex items-center justify-center shrink-0 shadow-sm">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-sm text-forest">{item.title}</h3>
+                  <p className="text-xs text-stone mt-1 leading-relaxed">{item.desc}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-sm text-forest">{item.title}</h3>
-                <p className="text-xs text-stone mt-1 leading-relaxed">{item.desc}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Hire Brief Form */}
@@ -184,7 +173,7 @@ export function HireMePage() {
               Selected: {selectedPkg}
             </span>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-forest">
-              Tell me about your website & goals
+              {data.copy.hireMeBriefHeading}
             </h2>
             <p className="text-sm text-stone mt-1">
               Submits directly to Sourabh&apos;s email. I’ll review your site and reply thoughtfully.

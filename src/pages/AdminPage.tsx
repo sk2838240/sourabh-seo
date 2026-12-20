@@ -9,6 +9,7 @@ import {
   Briefcase,
   MessageSquareQuote,
   PanelTop,
+  Type,
   Inbox,
   Plus,
   Trash2,
@@ -32,13 +33,30 @@ import {
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
 import { RichTextEditor } from '../components/RichTextEditor';
-import { BlogPost, FaqItem, PackageItem, ServiceItem, TestimonialItem } from '../types/site';
+import {
+  BlogPost,
+  ChatbotCopy,
+  FaqItem,
+  PackageItem,
+  ServiceItem,
+  SiteCopy,
+  TestimonialItem,
+} from '../types/site';
 import { adminLogout, isAdminAuthenticated } from '../lib/adminAuth';
 import { getStoredWeb3FormsKey, storeWeb3FormsKey } from '../lib/formSubmit';
 import { livePosts } from '../lib/posts';
 import { stripHtml } from '../lib/sanitizeHtml';
 
-type AdminTab = 'overview' | 'content' | 'services' | 'blogs' | 'seo' | 'social' | 'navfooter' | 'leads';
+type AdminTab =
+  | 'overview'
+  | 'content'
+  | 'services'
+  | 'blogs'
+  | 'seo'
+  | 'social'
+  | 'navfooter'
+  | 'copy'
+  | 'leads';
 
 const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -48,6 +66,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
   { id: 'services', label: 'Services', icon: Briefcase },
   { id: 'social', label: 'Reviews & FAQs', icon: MessageSquareQuote },
   { id: 'navfooter', label: 'Nav & Footer', icon: PanelTop },
+  { id: 'copy', label: 'Page Copy', icon: Type },
   { id: 'leads', label: 'Lead Delivery', icon: Inbox },
 ];
 
@@ -531,6 +550,95 @@ function auditBlogPost(post: BlogPost, baseUrl: string): { score: number; checks
   return { score, checks };
 }
 
+function CopyField({
+  label,
+  value,
+  onChange,
+  textarea = false,
+  rows = 2,
+  hint,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  textarea?: boolean;
+  rows?: number;
+  hint?: string;
+}) {
+  return (
+    <div>
+      <label className="block text-[11px] font-semibold text-stone mb-1">{label}</label>
+      {textarea ? (
+        <textarea
+          rows={rows}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full px-4 py-3 rounded-[1.25rem] text-sm clay-input resize-none"
+        />
+      ) : (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+        />
+      )}
+      {hint && <p className="text-[11px] text-stone mt-1">{hint}</p>}
+    </div>
+  );
+}
+
+function StringListEditor({
+  label,
+  values,
+  onChange,
+  hint,
+}: {
+  label: string;
+  values: string[];
+  onChange: (v: string[]) => void;
+  hint?: string;
+}) {
+  return (
+    <div>
+      <label className="block text-[11px] font-semibold text-stone mb-1">{label}</label>
+      {hint && <p className="text-[11px] text-stone mb-2">{hint}</p>}
+      <div className="space-y-2">
+        {values.map((val, idx) => (
+          <div key={idx} className="flex items-center gap-2">
+            <input
+              type="text"
+              value={val}
+              onChange={(e) => {
+                const next = [...values];
+                next[idx] = e.target.value;
+                onChange(next);
+              }}
+              className="flex-1 px-4 py-2 rounded-full text-sm clay-input"
+            />
+            <button
+              type="button"
+              onClick={() => onChange(values.filter((_, i) => i !== idx))}
+              aria-label={`Remove ${val || 'item'}`}
+              className="p-2 rounded-full bg-terra-soft text-[#a04120] hover:brightness-95 shrink-0"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        ))}
+        <button
+          type="button"
+          onClick={() => onChange([...values, 'New item'])}
+          className="px-4 py-2 rounded-full bg-oat text-forest text-xs font-semibold inline-flex items-center gap-1.5"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          Add
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function AdminPage() {
   if (!isAdminAuthenticated()) {
     return <Navigate to="/admin/login" replace />;
@@ -694,6 +802,14 @@ function AdminPanel() {
         : 'Web3Forms key cleared.'
     );
   };
+
+  const copySet = (patch: Partial<SiteCopy>) =>
+    updateSiteData((p) => ({ ...p, copy: { ...p.copy, ...patch } }));
+
+  const chatbotSet = (patch: Partial<ChatbotCopy>) =>
+    updateSiteData((p) => ({ ...p, copy: { ...p.copy, chatbot: { ...p.copy.chatbot, ...patch } } }));
+
+  const cb = data.copy.chatbot;
 
   return (
     <div className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 min-h-screen">
@@ -1914,6 +2030,15 @@ function AdminPanel() {
                 placeholder="Small supporting line under the message"
                 className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
               />
+              <input
+                type="text"
+                value={data.popup.buttonLabel}
+                onChange={(e) =>
+                  updateSiteData((p) => ({ ...p, popup: { ...p.popup, buttonLabel: e.target.value } }))
+                }
+                placeholder="Popup button label"
+                className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+              />
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-stone mb-1">Scroll Depth (%)</label>
@@ -2406,6 +2531,332 @@ function AdminPanel() {
                   These fields also power the Site Content contact card, the Contact page, and the floating buttons.
                 </p>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: PAGE COPY */}
+        {tab === 'copy' && (
+          <div className="space-y-6">
+            {/* Homepage */}
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <h2 className="font-display font-bold text-xl text-forest">Homepage Copy</h2>
+              <CopyField
+                label="Services section heading"
+                value={data.copy.servicesHeading}
+                onChange={(v) => copySet({ servicesHeading: v })}
+              />
+              <CopyField
+                label="Services section subtext"
+                textarea
+                value={data.copy.servicesSubtext}
+                onChange={(v) => copySet({ servicesSubtext: v })}
+              />
+              <CopyField
+                label="Process section heading"
+                value={data.copy.processHeading}
+                onChange={(v) => copySet({ processHeading: v })}
+              />
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <span className="block text-[11px] font-semibold text-stone">Process steps</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copySet({
+                        processSteps: [
+                          ...data.copy.processSteps,
+                          { id: `step-${Date.now()}`, title: 'New Step', desc: 'Describe this step.' },
+                        ],
+                      })
+                    }
+                    className="px-4 py-2 rounded-full bg-oat text-forest text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Step
+                  </button>
+                </div>
+                <Reorder.Group
+                  as="div"
+                  axis="y"
+                  values={data.copy.processSteps}
+                  onReorder={(values) => copySet({ processSteps: values })}
+                  className="space-y-2.5"
+                >
+                  {data.copy.processSteps.map((s) => (
+                    <ReorderableItem key={s.id} value={s}>
+                      {(grip) => (
+                        <div className="flex items-start gap-2 rounded-[1.5rem] bg-oat/55 border border-sage/10 p-2.5">
+                          <div className="pt-1.5">{grip}</div>
+                          <div className="flex-1 space-y-2 min-w-0">
+                            <input
+                              type="text"
+                              value={s.title}
+                              onChange={(e) =>
+                                copySet({
+                                  processSteps: data.copy.processSteps.map((x) =>
+                                    x.id === s.id ? { ...x, title: e.target.value } : x
+                                  ),
+                                })
+                              }
+                              className="w-full px-3.5 py-2 rounded-full text-sm font-semibold clay-input"
+                            />
+                            <textarea
+                              rows={2}
+                              value={s.desc}
+                              onChange={(e) =>
+                                copySet({
+                                  processSteps: data.copy.processSteps.map((x) =>
+                                    x.id === s.id ? { ...x, desc: e.target.value } : x
+                                  ),
+                                })
+                              }
+                              className="w-full px-3.5 py-2 rounded-[1rem] text-xs clay-input resize-none"
+                            />
+                          </div>
+                          <DeleteButton
+                            withText={false}
+                            small
+                            onConfirm={() =>
+                              copySet({
+                                processSteps: data.copy.processSteps.filter((x) => x.id !== s.id),
+                              })
+                            }
+                          />
+                        </div>
+                      )}
+                    </ReorderableItem>
+                  ))}
+                </Reorder.Group>
+                <p className="text-[11px] text-stone mt-2">Step numbers (01, 02, ...) are assigned automatically.</p>
+              </div>
+              <CopyField
+                label="Blogs section heading"
+                value={data.copy.blogsHeading}
+                onChange={(v) => copySet({ blogsHeading: v })}
+              />
+              <CopyField
+                label="Testimonials badge"
+                value={data.copy.testimonialsBadge}
+                onChange={(v) => copySet({ testimonialsBadge: v })}
+              />
+              <CopyField
+                label="Testimonials heading"
+                value={data.copy.testimonialsHeading}
+                onChange={(v) => copySet({ testimonialsHeading: v })}
+              />
+              <CopyField
+                label="FAQs heading"
+                value={data.copy.faqsHeading}
+                onChange={(v) => copySet({ faqsHeading: v })}
+              />
+              <CopyField
+                label="Final CTA heading"
+                value={data.copy.finalCtaHeading}
+                onChange={(v) => copySet({ finalCtaHeading: v })}
+              />
+              <CopyField
+                label="Final CTA text"
+                textarea
+                value={data.copy.finalCtaText}
+                onChange={(v) => copySet({ finalCtaText: v })}
+              />
+            </div>
+
+            {/* Page headings */}
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <h2 className="font-display font-bold text-xl text-forest">Page Headings & Forms</h2>
+              <CopyField
+                label="Contact page heading"
+                value={data.copy.contactHeading}
+                onChange={(v) => copySet({ contactHeading: v })}
+              />
+              <StringListEditor
+                label="Contact form topics (dropdown)"
+                values={data.copy.contactTopics}
+                onChange={(v) => copySet({ contactTopics: v })}
+              />
+              <CopyField
+                label="Hire Me page heading"
+                value={data.copy.hireMeHeading}
+                onChange={(v) => copySet({ hireMeHeading: v })}
+              />
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <span className="block text-[11px] font-semibold text-stone">Trust points (Hire Me page)</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copySet({
+                        hireMeTrustPoints: [
+                          ...data.copy.hireMeTrustPoints,
+                          { id: `trust-${Date.now()}`, title: 'New Point', desc: 'Describe this point.' },
+                        ],
+                      })
+                    }
+                    className="px-4 py-2 rounded-full bg-oat text-forest text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Point
+                  </button>
+                </div>
+                <Reorder.Group
+                  as="div"
+                  axis="y"
+                  values={data.copy.hireMeTrustPoints}
+                  onReorder={(values) => copySet({ hireMeTrustPoints: values })}
+                  className="space-y-2.5"
+                >
+                  {data.copy.hireMeTrustPoints.map((item) => (
+                    <ReorderableItem key={item.id} value={item}>
+                      {(grip) => (
+                        <div className="flex items-start gap-2 rounded-[1.5rem] bg-oat/55 border border-sage/10 p-2.5">
+                          <div className="pt-1.5">{grip}</div>
+                          <div className="flex-1 space-y-2 min-w-0">
+                            <input
+                              type="text"
+                              value={item.title}
+                              onChange={(e) =>
+                                copySet({
+                                  hireMeTrustPoints: data.copy.hireMeTrustPoints.map((x) =>
+                                    x.id === item.id ? { ...x, title: e.target.value } : x
+                                  ),
+                                })
+                              }
+                              className="w-full px-3.5 py-2 rounded-full text-sm font-semibold clay-input"
+                            />
+                            <textarea
+                              rows={2}
+                              value={item.desc}
+                              onChange={(e) =>
+                                copySet({
+                                  hireMeTrustPoints: data.copy.hireMeTrustPoints.map((x) =>
+                                    x.id === item.id ? { ...x, desc: e.target.value } : x
+                                  ),
+                                })
+                              }
+                              className="w-full px-3.5 py-2 rounded-[1rem] text-xs clay-input resize-none"
+                            />
+                          </div>
+                          <DeleteButton
+                            withText={false}
+                            small
+                            onConfirm={() =>
+                              copySet({
+                                hireMeTrustPoints: data.copy.hireMeTrustPoints.filter((x) => x.id !== item.id),
+                              })
+                            }
+                          />
+                        </div>
+                      )}
+                    </ReorderableItem>
+                  ))}
+                </Reorder.Group>
+              </div>
+              <CopyField
+                label="Hire Me brief form heading"
+                value={data.copy.hireMeBriefHeading}
+                onChange={(v) => copySet({ hireMeBriefHeading: v })}
+              />
+              <CopyField
+                label="Blogs page heading"
+                value={data.copy.blogsPageHeading}
+                onChange={(v) => copySet({ blogsPageHeading: v })}
+              />
+              <StringListEditor
+                label="Blog categories (filter chips)"
+                hint="'All' is always added automatically as the first filter."
+                values={data.copy.blogCategories}
+                onChange={(v) => copySet({ blogCategories: v })}
+              />
+              <CopyField
+                label="Blog sidebar CTA heading"
+                value={data.copy.blogSidebarCtaHeading}
+                onChange={(v) => copySet({ blogSidebarCtaHeading: v })}
+              />
+              <CopyField
+                label="Blog sidebar CTA text"
+                textarea
+                value={data.copy.blogSidebarCtaText}
+                onChange={(v) => copySet({ blogSidebarCtaText: v })}
+              />
+              <CopyField
+                label="Blog sidebar CTA button"
+                value={data.copy.blogSidebarCtaButton}
+                onChange={(v) => copySet({ blogSidebarCtaButton: v })}
+              />
+            </div>
+
+            {/* Chatbot */}
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <h2 className="font-display font-bold text-xl text-forest">Chatbot Copy</h2>
+              <p className="text-[11px] text-stone">
+                Placeholders: {'{name}'} inserts the visitor's name and {'{site}'} inserts the site name.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <CopyField label="Header title" value={cb.headerTitle} onChange={(v) => chatbotSet({ headerTitle: v })} />
+                <CopyField
+                  label="Header subtitle"
+                  value={cb.headerSubtitle}
+                  onChange={(v) => chatbotSet({ headerSubtitle: v })}
+                />
+              </div>
+              <CopyField label="Welcome message" textarea value={cb.welcome} onChange={(v) => chatbotSet({ welcome: v })} />
+              <CopyField label="Ask name" value={cb.askName} onChange={(v) => chatbotSet({ askName: v })} />
+              <CopyField
+                label="Restart intro"
+                textarea
+                value={cb.restartIntro}
+                onChange={(v) => chatbotSet({ restartIntro: v })}
+              />
+              <CopyField
+                label="Ask business"
+                hint="Use {name} to greet the visitor by name."
+                value={cb.askBusiness}
+                onChange={(v) => chatbotSet({ askBusiness: v })}
+              />
+              <CopyField label="Ask location" value={cb.askLocation} onChange={(v) => chatbotSet({ askLocation: v })} />
+              <CopyField label="Ask goal" value={cb.askGoal} onChange={(v) => chatbotSet({ askGoal: v })} />
+              <CopyField label="Ask budget" value={cb.askBudget} onChange={(v) => chatbotSet({ askBudget: v })} />
+              <CopyField label="Ask email" value={cb.askEmail} onChange={(v) => chatbotSet({ askEmail: v })} />
+              <CopyField label="Ask phone" value={cb.askPhone} onChange={(v) => chatbotSet({ askPhone: v })} />
+              <CopyField
+                label="Confirm message"
+                hint="Use {site} to insert the site name."
+                textarea
+                value={cb.confirmTemplate}
+                onChange={(v) => chatbotSet({ confirmTemplate: v })}
+              />
+              <CopyField
+                label="Success message"
+                hint="Use {name} to thank the visitor by name."
+                textarea
+                value={cb.successTemplate}
+                onChange={(v) => chatbotSet({ successTemplate: v })}
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <CopyField label="Send button" value={cb.sendButton} onChange={(v) => chatbotSet({ sendButton: v })} />
+                <CopyField
+                  label="WhatsApp button"
+                  value={cb.whatsappButton}
+                  onChange={(v) => chatbotSet({ whatsappButton: v })}
+                />
+              </div>
+              <StringListEditor
+                label="Location quick replies"
+                values={cb.locationOptions}
+                onChange={(v) => chatbotSet({ locationOptions: v })}
+              />
+              <StringListEditor
+                label="Goal quick replies"
+                values={cb.goalOptions}
+                onChange={(v) => chatbotSet({ goalOptions: v })}
+              />
+              <StringListEditor
+                label="Budget quick replies"
+                values={cb.budgetOptions}
+                onChange={(v) => chatbotSet({ budgetOptions: v })}
+              />
             </div>
           </div>
         )}

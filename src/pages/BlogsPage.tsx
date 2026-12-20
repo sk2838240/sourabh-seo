@@ -7,10 +7,9 @@ import { SeoHead } from '../components/SeoHead';
 import { safeHtmlProps } from '../lib/sanitizeHtml';
 import { livePosts } from '../lib/posts';
 
-const CATEGORIES = ['All', 'Google Updates', 'Technical SEO', 'Local SEO', 'AI Search', 'Content Strategy'];
-
 export function BlogsPage() {
   const { data } = useSite();
+  const categories = ['All', ...data.copy.blogCategories];
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
 
@@ -45,7 +44,7 @@ export function BlogsPage() {
             SEO Journal & Algorithm Briefings
           </span>
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-forest leading-tight">
-            Insights on Google Updates & Calm Organic Growth
+            {data.copy.blogsPageHeading}
           </h1>
           <p className="text-stone mt-4 text-base leading-relaxed">
             Practical, research-backed guides covering December 2026’s core & spam updates, official Google Search Central docs, AI Overviews, and Delhi NCR local SEO.
@@ -65,7 +64,7 @@ export function BlogsPage() {
             />
           </div>
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"

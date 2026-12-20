@@ -36,28 +36,7 @@ const ICON_MAP = {
   link: LinkIcon,
 };
 
-const PROCESS_STEPS = [
-  {
-    step: '01',
-    title: 'Calm Discovery & Audit',
-    desc: 'We review your website health, Search Console data, Delhi local visibility, and impact from recent Google updates.',
-  },
-  {
-    step: '02',
-    title: 'Clear 90-Day Roadmap',
-    desc: 'No jargon-filled PDFs, just a prioritized plan linking technical fixes, content gaps, and high-intent keywords.',
-  },
-  {
-    step: '03',
-    title: 'Thoughtful Execution',
-    desc: 'On-page polish, schema markup, helpful content clusters, Google Business Profile care, and internal link flow.',
-  },
-  {
-    step: '04',
-    title: 'Compound & Protect',
-    desc: 'Transparent monthly updates tracking leads, rankings, AI Overview impressions, and algorithm resilience.',
-  },
-];
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -312,10 +291,10 @@ export function HomePage() {
               SEO Services
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-forest">
-              Thoughtful SEO services tailored for Delhi NCR & growing brands
+              {data.copy.servicesHeading}
             </h2>
             <p className="text-stone mt-3 text-base">
-              Clean technical foundations, human-first content, local authority, and calm protection across every Google update.
+              {data.copy.servicesSubtext}
             </p>
           </div>
 
@@ -365,7 +344,7 @@ export function HomePage() {
                 How We Work
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-forest">
-                A calm, transparent 4-step SEO rhythm
+                {data.copy.processHeading}
               </h2>
             </div>
             <Link
@@ -378,9 +357,9 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROCESS_STEPS.map((s, idx) => (
+            {data.copy.processSteps.map((s, idx) => (
               <motion.div
-                key={s.step}
+                key={s.id}
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="show"
@@ -389,7 +368,7 @@ export function HomePage() {
                 className="rounded-[2rem] bg-white p-6 shadow-[0_16px_34px_-18px_rgba(27,38,33,0.16)] border border-sage/8 relative"
               >
                 <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-sage-mist text-sage font-display font-extrabold text-sm mb-4">
-                  {s.step}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <h3 className="font-display font-bold text-lg text-forest mb-2">{s.title}</h3>
                 <p className="text-sm text-stone leading-relaxed">{s.desc}</p>
@@ -409,7 +388,7 @@ export function HomePage() {
                 Fresh Google Updates & Insights
               </span>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-forest">
-                Latest SEO guides & December 2026 analysis
+                {data.copy.blogsHeading}
               </h2>
             </div>
             <Link
@@ -481,10 +460,10 @@ export function HomePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full bg-sage-mist text-sage-deep text-xs font-semibold mb-3">
-              Client Notes (Editable Placeholders)
+              {data.copy.testimonialsBadge}
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-forest">
-              Built for long-term partnerships
+              {data.copy.testimonialsHeading}
             </h2>
           </div>
 
@@ -528,7 +507,7 @@ export function HomePage() {
               FAQs
             </span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-forest">
-              Questions clients ask before we begin
+              {data.copy.faqsHeading}
             </h2>
           </div>
 
@@ -590,10 +569,10 @@ export function HomePage() {
           />
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
             <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight">
-              Ready to build calm, compounding rankings in Delhi & beyond?
+              {data.copy.finalCtaHeading}
             </h2>
             <p className="text-cream/85 text-base leading-relaxed">
-              Let’s talk about your website, recent Google update impact, or long-term SEO roadmap. No pressure, just honest advice.
+              {data.copy.finalCtaText}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link

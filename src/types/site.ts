@@ -113,6 +113,64 @@ export interface PopupSettings {
   delaySeconds: number;
   message: string;
   subMessage: string;
+  buttonLabel: string;
+}
+
+export interface ProcessStep {
+  id: string;
+  title: string;
+  desc: string;
+}
+
+export interface TrustPoint {
+  id: string;
+  title: string;
+  desc: string;
+}
+
+export interface ChatbotCopy {
+  headerTitle: string;
+  headerSubtitle: string;
+  welcome: string;
+  askName: string;
+  restartIntro: string;
+  askBusiness: string;
+  askLocation: string;
+  askGoal: string;
+  askBudget: string;
+  askEmail: string;
+  askPhone: string;
+  confirmTemplate: string;
+  successTemplate: string;
+  sendButton: string;
+  whatsappButton: string;
+  goalOptions: string[];
+  budgetOptions: string[];
+  locationOptions: string[];
+}
+
+export interface SiteCopy {
+  servicesHeading: string;
+  servicesSubtext: string;
+  processHeading: string;
+  processSteps: ProcessStep[];
+  blogsHeading: string;
+  testimonialsHeading: string;
+  testimonialsBadge: string;
+  faqsHeading: string;
+  finalCtaHeading: string;
+  finalCtaText: string;
+  contactHeading: string;
+  contactTopics: string[];
+  hireMeHeading: string;
+  hireMeTrustPoints: TrustPoint[];
+  hireMeBriefHeading: string;
+  blogsPageHeading: string;
+  blogCategories: string[];
+  blogSidebarCtaHeading: string;
+  blogSidebarCtaText: string;
+  blogSidebarCtaButton: string;
+  chatbot: ChatbotCopy;
 }
 
 export interface HeroContent {
@@ -171,4 +229,5 @@ export interface SiteData {
   popup: PopupSettings;
   nav: SiteNav;
   footer: SiteFooter;
+  copy: SiteCopy;
 }

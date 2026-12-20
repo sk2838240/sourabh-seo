@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import {
   SiteData,
+  SiteCopy,
+  ChatbotCopy,
   BlogPost,
   ServiceItem,
   TestimonialItem,
@@ -44,6 +46,26 @@ interface SiteContextValue {
 
 const SiteContext = createContext<SiteContextValue | null>(null);
 
+function mergeCopy(saved: Partial<SiteCopy> | undefined): SiteCopy {
+  const d = DEFAULT_SITE_DATA.copy;
+  const p = saved || {};
+  const arr = <T,>(v: unknown, fallback: T[]): T[] => (Array.isArray(v) ? (v as T[]) : fallback);
+  const savedChatbot: Partial<ChatbotCopy> = p.chatbot || {};
+  return {
+    ...d,
+    ...p,
+    processSteps: arr(p.processSteps, d.processSteps),
+    hireMeTrustPoints: arr(p.hireMeTrustPoints, d.hireMeTrustPoints),
+    chatbot: {
+      ...d.chatbot,
+      ...savedChatbot,
+      goalOptions: arr(savedChatbot.goalOptions, d.chatbot.goalOptions),
+      budgetOptions: arr(savedChatbot.budgetOptions, d.chatbot.budgetOptions),
+      locationOptions: arr(savedChatbot.locationOptions, d.chatbot.locationOptions),
+    },
+  };
+}
+
 function loadInitialData(): SiteData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -77,6 +99,7 @@ function loadInitialData(): SiteData {
               : DEFAULT_SITE_DATA.nav.items,
           }
         : DEFAULT_SITE_DATA.nav,
+      copy: mergeCopy(parsed.copy),
     };
   } catch {
     return DEFAULT_SITE_DATA;
@@ -151,6 +174,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
                   : DEFAULT_SITE_DATA.nav.items,
               }
             : DEFAULT_SITE_DATA.nav,
+          copy: mergeCopy(parsed.copy),
         });
         showToast('Imported site backup successfully.');
         return { ok: true };
