@@ -17,7 +17,6 @@ import {
   CheckCircle2,
   Clock,
   Calendar,
-  Camera,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { SeoHead } from '../components/SeoHead';
@@ -150,10 +149,6 @@ export function HomePage() {
                 <CheckCircle2 className="w-4 h-4 text-sage" />
                 White-Hat & Update-Safe
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Camera className="w-4 h-4 text-terra" />
-                Demo cutout sized for easy swap (1024×1024 PNG)
-              </span>
             </div>
           </motion.div>
 
@@ -244,10 +239,6 @@ export function HomePage() {
                   alt={data.about.imageAlt}
                   className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700"
                 />
-              </div>
-              <div className="mt-3 px-3 pb-1 flex items-center justify-between text-[11px] text-stone">
-                <span className="font-semibold text-forest">Black & White Demo Photo</span>
-                <span>4:3 · Replace in Admin</span>
               </div>
             </div>
           </motion.div>
