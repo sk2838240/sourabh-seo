@@ -297,7 +297,7 @@ export function BlogPostPage() {
               {/* Author Box (E-E-A-T) */}
               <div className="rounded-[2rem] clay-card-static p-6 sm:p-7">
                 <div className="flex flex-col sm:flex-row gap-5">
-                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-sage-mist shadow-sm shrink-0 self-start">
+                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-sage-mist shadow-sm shrink-0 self-start bg-gradient-to-b from-sage-soft via-sage-mist to-oat">
                     <img
                       src={data.about.image}
                       alt={`${post.author}, SEO Expert in Delhi`}

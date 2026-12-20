@@ -232,14 +232,13 @@ export function HomePage() {
             viewport={{ once: true, amount: 0.2 }}
             className="lg:col-span-5"
           >
-            <div className="relative rounded-[2.5rem] p-3 bg-white shadow-[0_24px_54px_-18px_rgba(47,102,82,0.22)]">
-              <div className="overflow-hidden rounded-[2rem]">
-                <img
-                  src={data.about.image}
-                  alt={data.about.imageAlt}
-                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700"
-                />
-              </div>
+            <div className="relative rounded-[2.5rem] bg-gradient-to-b from-sage-soft via-sage-mist to-oat p-5 sm:p-6 overflow-hidden shadow-[0_28px_60px_-20px_rgba(47,102,82,0.28),inset_0_2px_0_rgba(255,255,255,0.85)] border border-white/70">
+              <div aria-hidden="true" className="absolute inset-x-8 top-6 h-40 rounded-full bg-white/45 blur-2xl" />
+              <img
+                src={data.about.image}
+                alt={data.about.imageAlt}
+                className="relative z-10 w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(27,38,33,0.18)]"
+              />
             </div>
           </motion.div>
 

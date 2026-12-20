@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-20T07:40:50.620Z",
+  "publishedAt": "2026-12-20T15:40:00.000Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -23,7 +23,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
       "My approach blends clean technical fundamentals, human-first content architecture, local authority signals for Delhi NCR, and close tracking of Google algorithm updates, including the December 2026 core update, spam update, and official AI Search guidance.",
       "Currently, I work as an SEO Manager at Search Modifiers, leading SEO & ORM strategies for 15+ client websites across multiple industries. Previously, I served as SEO Team Leader at CDK Travels and Senior SEO Executive/SEO Team Leader at Digital Hikes, where I managed teams of up to 8 executives, scaled affiliate websites to generate $15,000+ monthly revenue, and improved organic visibility. I also specialize in technical SEO, website migrations, and managing ORM campaigns for high-profile brands through positive asset ranking and negative search result suppression."
     ],
-    "image": "/images/aboutimg.jpg",
+    "image": "/images/aboutimg.png",
     "imageAlt": "Sourabh, SEO Expert in Delhi",
     "credentialsPlaceholder": [
       "6+ Years Hands-On SEO Experience",
