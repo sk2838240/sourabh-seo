@@ -12,8 +12,6 @@ import {
   Plus,
   Trash2,
   Download,
-  KeyRound,
-  RefreshCw,
   RotateCcw,
   CheckCircle2,
   AlertTriangle,
@@ -35,18 +33,7 @@ import { SeoHead } from '../components/SeoHead';
 import { RichTextEditor } from '../components/RichTextEditor';
 import { BlogPost, FaqItem, PackageItem, ServiceItem, TestimonialItem } from '../types/site';
 import { adminLogout, isAdminAuthenticated } from '../lib/adminAuth';
-import {
-  FormSubmitSubmission,
-  LeadStatus,
-  fetchFormSubmitSubmissions,
-  getLeadStatuses,
-  getStoredFormSubmitApiKey,
-  getStoredWeb3FormsKey,
-  requestFormSubmitApiKey,
-  setLeadStatus,
-  storeFormSubmitApiKey,
-  storeWeb3FormsKey,
-} from '../lib/formSubmit';
+import { getStoredWeb3FormsKey, storeWeb3FormsKey } from '../lib/formSubmit';
 import { livePosts } from '../lib/posts';
 import { stripHtml } from '../lib/sanitizeHtml';
 
@@ -59,7 +46,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
   { id: 'content', label: 'Site Content', icon: Palette },
   { id: 'services', label: 'Services', icon: Briefcase },
   { id: 'social', label: 'Reviews & FAQs', icon: MessageSquareQuote },
-  { id: 'leads', label: 'Leads Inbox', icon: Inbox },
+  { id: 'leads', label: 'Lead Delivery', icon: Inbox },
 ];
 
 function CharMeter({ value, min, max }: { value: string; min: number; max: number }) {
@@ -568,13 +555,8 @@ function AdminPanel() {
   const [serpDevice, setSerpDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [editingBlogId, setEditingBlogId] = useState<string | null>(data.blogs[0]?.id ?? null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [apiKey, setApiKey] = useState(getStoredFormSubmitApiKey);
   const [web3Key, setWeb3Key] = useState(getStoredWeb3FormsKey);
-  const [leads, setLeads] = useState<FormSubmitSubmission[] | null>(null);
-  const [leadsLoading, setLeadsLoading] = useState(false);
-  const [leadsStatus, setLeadsStatus] = useState<string | null>(null);
-  const [leadsError, setLeadsError] = useState<string | null>(null);
-  const [leadStatuses, setLeadStatuses] = useState<Record<string, LeadStatus>>(getLeadStatuses);
+  const [web3Status, setWeb3Status] = useState<string | null>(null);
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -702,49 +684,13 @@ function AdminPanel() {
     addService(srv);
   };
 
-  const handleRequestApiKey = async () => {
-    setLeadsStatus(null);
-    setLeadsError(null);
-    const res = await requestFormSubmitApiKey(data.contact.formSubmitEmail);
-    if (res.ok) setLeadsStatus(res.message);
-    else setLeadsError(res.message);
-  };
-
-  const handleSaveApiKey = () => {
-    storeFormSubmitApiKey(apiKey);
-    setLeadsStatus('API key saved on this device.');
-    setLeadsError(null);
-  };
-
   const handleSaveWeb3Key = () => {
     storeWeb3FormsKey(web3Key);
-    setLeadsStatus(
+    setWeb3Status(
       web3Key.trim()
         ? 'Web3Forms key saved. New leads will be delivered through Web3Forms first.'
         : 'Web3Forms key cleared.'
     );
-    setLeadsError(null);
-  };
-
-  const handleLoadLeads = async () => {
-    if (!apiKey.trim()) {
-      setLeadsError('Paste your FormSubmit API key first.');
-      return;
-    }
-    setLeadsLoading(true);
-    setLeadsError(null);
-    setLeadsStatus(null);
-    const res = await fetchFormSubmitSubmissions(apiKey);
-    setLeadsLoading(false);
-    if (res.ok) {
-      setLeads(res.submissions);
-      setLeadsStatus(
-        `Loaded ${res.submissions.length} submission${res.submissions.length === 1 ? '' : 's'} from the FormSubmit archive.`
-      );
-    } else {
-      setLeads(null);
-      setLeadsError(res.message || 'Could not load submissions.');
-    }
   };
 
   return (
@@ -763,7 +709,7 @@ function AdminPanel() {
               Sourabh SEO Admin Panel
             </h1>
             <p className="text-sm text-stone mt-1.5 max-w-2xl">
-              Every edit, addition, deletion, and SEO tweak saves automatically to your browser and updates the live website immediately. Incoming form leads appear in the Leads Inbox tab.
+              Every edit, addition, deletion, and SEO tweak saves automatically to your browser and updates the live website immediately. Lead delivery settings live in the Lead Delivery tab.
             </p>
           </div>
 
@@ -2139,177 +2085,46 @@ function AdminPanel() {
           </div>
         )}
 
-        {/* TAB 7: LEADS INBOX (FORMSUBMIT API) */}
+        {/* TAB 7: LEAD DELIVERY (WEB3FORMS) */}
         {tab === 'leads' && (
-          <div className="space-y-6">
-            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
-              <h2 className="font-display font-bold text-xl text-forest">Lead Delivery Setup</h2>
-              <p className="text-sm text-stone leading-relaxed">
-                Leads from the contact form, Hire Me brief, and chatbot are emailed to you, and can also be read back
-                here. The optional Web3Forms key below gives you reliable delivery plus a permanent submissions
-                dashboard. The FormSubmit archive (last 30 days) is readable through its API: request a key once and
-                paste it to browse leads inside the admin panel.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone mb-1">FormSubmit Receiving Email</label>
-                  <input
-                    type="email"
-                    value={data.contact.formSubmitEmail}
-                    readOnly
-                    className="w-full px-4 py-2.5 rounded-full text-sm clay-input bg-oat/60"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone mb-1">Step 1</label>
-                  <button
-                    type="button"
-                    onClick={handleRequestApiKey}
-                    className="w-full px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold inline-flex items-center justify-center gap-2"
-                  >
-                    <KeyRound className="w-3.5 h-3.5" />
-                    Email Me the API Key
-                  </button>
-                </div>
+          <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+            <h2 className="font-display font-bold text-xl text-forest">Lead Delivery Setup</h2>
+            <p className="text-sm text-stone leading-relaxed">
+              Leads from the contact form, Hire Me brief, and chatbot are delivered straight to your email and your
+              Web3Forms dashboard, where every submission can be viewed, searched, and managed. This website does not
+              store or display leads itself.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end">
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">
+                  Web3Forms Access Key (recommended)
+                </label>
+                <input
+                  type="text"
+                  value={web3Key}
+                  onChange={(e) => setWeb3Key(e.target.value)}
+                  placeholder="Paste your free Web3Forms access key"
+                  className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end">
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone mb-1">
-                    Step 2: API Key (check your inbox)
-                  </label>
-                  <input
-                    type="text"
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                    placeholder="Paste the API key from your email"
-                    className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSaveApiKey}
-                  className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold"
-                >
-                  Save Key
-                </button>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end pt-3 border-t border-sage/10">
-                <div>
-                  <label className="block text-[11px] font-semibold text-stone mb-1">
-                    Web3Forms Access Key (optional, recommended)
-                  </label>
-                  <input
-                    type="text"
-                    value={web3Key}
-                    onChange={(e) => setWeb3Key(e.target.value)}
-                    placeholder="Paste your free Web3Forms access key"
-                    className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSaveWeb3Key}
-                  className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold"
-                >
-                  Save Key
-                </button>
-              </div>
-              <p className="text-[11px] text-stone">
-                For reliable delivery and a permanent submissions dashboard: create a free key at web3forms.com with
-                this inbox, click the link in the email, and paste the access key here. Leads are sent through
-                Web3Forms first, with FormSubmit kept as an automatic backup.
-              </p>
-              {leadsStatus && (
-                <p className="text-xs font-semibold text-sage-deep bg-sage-mist rounded-[1.25rem] px-4 py-3">
-                  {leadsStatus}
-                </p>
-              )}
-              {leadsError && (
-                <p className="text-xs font-semibold text-[#a04120] bg-terra-soft rounded-[1.25rem] px-4 py-3">
-                  {leadsError}
-                </p>
-              )}
-              <p className="text-[11px] text-stone">
-                Note: FormSubmit allows about 5 archive API calls per day and retains submissions for 30 days. Leads are
-                also always delivered to your email, so this inbox is a bonus view, not the only copy.
-              </p>
+              <button
+                type="button"
+                onClick={handleSaveWeb3Key}
+                className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold"
+              >
+                Save Key
+              </button>
             </div>
-
-            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="font-display font-bold text-xl text-forest">All Leads {leads ? `(${leads.length})` : ''}</h2>
-                <button
-                  type="button"
-                  onClick={handleLoadLeads}
-                  disabled={leadsLoading}
-                  className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-60"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${leadsLoading ? 'animate-spin' : ''}`} />
-                  {leadsLoading ? 'Loading...' : 'Load Latest Leads'}
-                </button>
-              </div>
-
-              {leads === null && !leadsLoading && (
-                <p className="text-sm text-stone">
-                  Save your API key above, then click "Load Latest Leads" to pull every submission from the FormSubmit archive.
-                </p>
-              )}
-              {leads !== null && leads.length === 0 && (
-                <p className="text-sm text-stone">
-                  The archive is empty. Once visitors submit the contact form, Hire Me brief, or chatbot, they will show up here.
-                </p>
-              )}
-              {leads !== null && leads.length > 0 && (
-                <div className="space-y-3">
-                  {leads.map((sub, idx) => {
-                    const leadKey = `${sub.submitted_at?.date || idx}|${
-                      sub.form_data?.Email || sub.form_data?.email || sub.form_data?.Name || sub.form_data?.name || ''
-                    }`;
-                    const leadStatusValue = leadStatuses[leadKey] || 'new';
-                    return (
-                    <div key={idx} className="rounded-[1.5rem] bg-oat/55 border border-sage/8 p-4 space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-sage-deep bg-sage-mist px-2.5 py-1 rounded-full">
-                          {sub.form_url ? sub.form_url.replace(/^https?:\/\//, '') : 'Website form'}
-                        </span>
-                        <span className="flex items-center gap-2">
-                          <select
-                            value={leadStatusValue}
-                            onChange={(e) => {
-                              const nextVal = e.target.value as LeadStatus;
-                              setLeadStatuses((prev) => ({ ...prev, [leadKey]: nextVal }));
-                              setLeadStatus(leadKey, nextVal);
-                            }}
-                            aria-label="Lead status"
-                            className={`text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer ${
-                              leadStatusValue === 'won'
-                                ? 'bg-sage text-white'
-                                : leadStatusValue === 'contacted'
-                                ? 'bg-oat text-stone'
-                                : 'bg-sage-mist text-sage-deep'
-                            }`}
-                          >
-                            <option value="new">New</option>
-                            <option value="contacted">Contacted</option>
-                            <option value="won">Won</option>
-                          </select>
-                          <span className="text-[11px] text-stone">{sub.submitted_at?.date || ''}</span>
-                        </span>
-                      </div>
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
-                        {Object.entries(sub.form_data || {}).map(([field, value]) => (
-                          <div key={field} className="text-xs">
-                            <dt className="font-semibold text-forest">{field.replace(/_/g, ' ')}</dt>
-                            <dd className="text-stone break-words">{String(value)}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            {web3Status && (
+              <p className="text-xs font-semibold text-sage-deep bg-sage-mist rounded-[1.25rem] px-4 py-3">
+                {web3Status}
+              </p>
+            )}
+            <p className="text-[11px] text-stone">
+              With a key saved, leads are sent through Web3Forms first (fast, with a permanent dashboard). Without it,
+              or if Web3Forms fails, leads fall back to the receiving email configured in Site Content. Create or
+              manage your key at web3forms.com.
+            </p>
           </div>
         )}
           </div>

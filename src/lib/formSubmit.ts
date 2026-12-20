@@ -4,16 +4,6 @@ export interface FormSubmitResult {
   message: string;
 }
 
-export interface FormSubmitSubmission {
-  form_url: string;
-  form_data: Record<string, string>;
-  submitted_at?: { date: string; timezone?: string };
-}
-
-export type LeadStatus = 'new' | 'contacted' | 'won';
-
-const LEAD_STATUS_STORAGE = 'sourabh_seo_lead_status_v1';
-const FORMSUBMIT_API_KEY_STORAGE = 'sourabh_seo_formsubmit_api_key';
 const WEB3FORMS_KEY_STORAGE = 'sourabh_seo_web3forms_key';
 
 export function getStoredWeb3FormsKey(): string {
@@ -65,78 +55,6 @@ async function postWeb3Forms(
     return false;
   } finally {
     window.clearTimeout(timer);
-  }
-}
-
-export function getLeadStatuses(): Record<string, LeadStatus> {
-  try {
-    const raw = localStorage.getItem(LEAD_STATUS_STORAGE);
-    return raw ? (JSON.parse(raw) as Record<string, LeadStatus>) : {};
-  } catch {
-    return {};
-  }
-}
-
-export function setLeadStatus(key: string, status: LeadStatus): void {
-  try {
-    const all = getLeadStatuses();
-    all[key] = status;
-    localStorage.setItem(LEAD_STATUS_STORAGE, JSON.stringify(all));
-  } catch {
-    // ignore storage errors
-  }
-}
-
-export function getStoredFormSubmitApiKey(): string {
-  try {
-    return localStorage.getItem(FORMSUBMIT_API_KEY_STORAGE) || '';
-  } catch {
-    return '';
-  }
-}
-
-export function storeFormSubmitApiKey(key: string): void {
-  try {
-    if (key.trim()) {
-      localStorage.setItem(FORMSUBMIT_API_KEY_STORAGE, key.trim());
-    } else {
-      localStorage.removeItem(FORMSUBMIT_API_KEY_STORAGE);
-    }
-  } catch {
-    // ignore storage errors
-  }
-}
-
-export async function requestFormSubmitApiKey(email: string): Promise<{ ok: boolean; message: string }> {
-  try {
-    const res = await fetch(`https://formsubmit.co/api/get-apikey/${encodeURIComponent(email.trim())}`);
-    const json = await res.json().catch(() => null);
-    if (res.ok && json && json.success) {
-      return { ok: true, message: json.message || 'API key sent to your email. Paste it below.' };
-    }
-    return { ok: false, message: (json && json.message) || 'Could not request the API key right now.' };
-  } catch {
-    return { ok: false, message: 'Network error while requesting the API key.' };
-  }
-}
-
-export async function fetchFormSubmitSubmissions(
-  apiKey: string
-): Promise<{ ok: boolean; submissions: FormSubmitSubmission[]; message?: string }> {
-  try {
-    const res = await fetch(`https://formsubmit.co/api/get-submissions/${encodeURIComponent(apiKey.trim())}`);
-    const json = await res.json().catch(() => null);
-    if (res.ok && json && json.success && Array.isArray(json.submissions)) {
-      return { ok: true, submissions: json.submissions as FormSubmitSubmission[] };
-    }
-    return { ok: false, submissions: [], message: (json && json.message) || 'Could not load submissions.' };
-  } catch {
-    return {
-      ok: false,
-      submissions: [],
-      message:
-        'Network error. The FormSubmit API may be blocking requests from this browser. You can open the API URL directly in a new tab to verify the key works.',
-    };
   }
 }
 

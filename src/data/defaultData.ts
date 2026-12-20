@@ -522,7 +522,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
       id: 'faq-5',
       question: 'How do I replace the placeholder contact details, bio, and demo images?',
       answer:
-        'Open the smooth, curvy Admin Panel from the navbar sliders icon or footer link and sign in. You can edit every text block, contact detail, FormSubmit email, blog post, FAQ, and global SEO field live, and view incoming leads in the Leads Inbox tab.',
+        'Open the smooth, curvy Admin Panel from the navbar sliders icon or footer link and sign in. You can edit every text block, contact detail, blog post, FAQ, and global SEO field live, and configure lead delivery in the Lead Delivery tab.',
     },
   ],
   contact: {
