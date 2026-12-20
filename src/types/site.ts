@@ -138,6 +138,23 @@ export interface AboutContent {
   credentialsPlaceholder: string[];
 }
 
+export interface NavItem {
+  id: string;
+  label: string;
+  path: string;
+}
+
+export interface SiteNav {
+  brandSubtext: string;
+  items: NavItem[];
+}
+
+export interface SiteFooter {
+  brandSubtext: string;
+  tagline: string;
+  note: string;
+}
+
 export interface SiteData {
   hero: HeroContent;
   about: AboutContent;
@@ -150,4 +167,6 @@ export interface SiteData {
   contact: ContactInfo;
   seo: GlobalSeoSettings;
   popup: PopupSettings;
+  nav: SiteNav;
+  footer: SiteFooter;
 }

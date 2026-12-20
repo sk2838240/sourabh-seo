@@ -49,6 +49,7 @@ function loadInitialData(): SiteData {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SITE_DATA;
     const parsed = JSON.parse(raw) as Partial<SiteData>;
+    const parsedNav = parsed.nav;
     return {
       ...DEFAULT_SITE_DATA,
       ...parsed,
@@ -57,6 +58,16 @@ function loadInitialData(): SiteData {
       contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) },
       seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo || {}) },
       popup: { ...DEFAULT_SITE_DATA.popup, ...(parsed.popup || {}) },
+      footer: { ...DEFAULT_SITE_DATA.footer, ...(parsed.footer || {}) },
+      nav: parsedNav
+        ? {
+            ...DEFAULT_SITE_DATA.nav,
+            ...parsedNav,
+            items: Array.isArray(parsedNav.items)
+              ? parsedNav.items
+              : DEFAULT_SITE_DATA.nav.items,
+          }
+        : DEFAULT_SITE_DATA.nav,
     };
   } catch {
     return DEFAULT_SITE_DATA;
@@ -103,6 +114,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         if (!parsed || typeof parsed !== 'object' || !parsed.hero || !parsed.blogs) {
           return { ok: false, error: 'Invalid backup JSON: missing hero or blogs fields.' };
         }
+        const parsedNav = parsed.nav;
         setData({
           ...DEFAULT_SITE_DATA,
           ...parsed,
@@ -111,6 +123,16 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
           contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) },
           seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo || {}) },
           popup: { ...DEFAULT_SITE_DATA.popup, ...(parsed.popup || {}) },
+          footer: { ...DEFAULT_SITE_DATA.footer, ...(parsed.footer || {}) },
+          nav: parsedNav
+            ? {
+                ...DEFAULT_SITE_DATA.nav,
+                ...parsedNav,
+                items: Array.isArray(parsedNav.items)
+                  ? parsedNav.items
+                  : DEFAULT_SITE_DATA.nav.items,
+              }
+            : DEFAULT_SITE_DATA.nav,
         });
         showToast('Imported site backup successfully.');
         return { ok: true };

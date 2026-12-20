@@ -565,4 +565,20 @@ export const DEFAULT_SITE_DATA: SiteData = {
     message: "wanna connect or hire me? Here's my linkedin or fill your details.",
     subMessage: 'No spam, just a friendly reply about your SEO goals and next steps.',
   },
+  nav: {
+    brandSubtext: 'A SEO Professional',
+    items: [
+      { id: 'nav-home', label: 'Home', path: '/' },
+      { id: 'nav-blogs', label: 'Blogs', path: '/blogs' },
+      { id: 'nav-tools', label: 'Tools', path: '/tools' },
+      { id: 'nav-contact', label: 'Contact Now', path: '/contact' },
+      { id: 'nav-hireme', label: 'Hire Me', path: '/hire-me' },
+    ],
+  },
+  footer: {
+    brandSubtext: 'SEO Expert in Delhi',
+    tagline:
+      'Calm, durable organic growth strategy for Delhi NCR businesses and modern digital brands, grounded in clean technical SEO, local trust, and official Google guidance.',
+    note: 'Portrait, content, and SEO settings are all editable inside the Admin Panel.',
+  },
 };

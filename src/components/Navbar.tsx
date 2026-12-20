@@ -4,16 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 
-const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'Blogs', to: '/blogs' },
-  { label: 'Tools', to: '/tools' },
-  { label: 'Contact Now', to: '/contact' },
-  { label: 'Hire Me', to: '/hire-me' },
-];
-
 export function Navbar() {
   const { data } = useSite();
+  const navItems = data.nav.items;
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -62,19 +55,19 @@ export function Navbar() {
                 {data.seo.siteName}
               </span>
               <span className="text-[11px] text-stone hidden sm:block leading-none mt-0.5">
-                A SEO Professional
+                {data.nav.brandSubtext}
               </span>
             </div>
           </Link>
 
           {/* Desktop Links */}
           <nav className="hidden md:flex items-center gap-1 bg-oat/70 rounded-full p-1" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => {
-              const active = isActive(item.to);
+            {navItems.map((item) => {
+              const active = isActive(item.path);
               return (
                 <Link
-                  key={item.to}
-                  to={item.to}
+                  key={item.id}
+                  to={item.path}
                   className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     active ? 'text-white' : 'text-forest/80 hover:text-forest'
                   }`}
@@ -115,12 +108,12 @@ export function Navbar() {
             className="pointer-events-auto md:hidden max-w-md mx-auto mt-3 rounded-[2rem] clay-card-static p-4"
           >
             <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
-              {NAV_ITEMS.map((item) => {
-                const active = isActive(item.to);
+              {navItems.map((item) => {
+                const active = isActive(item.path);
                 return (
                   <Link
-                    key={item.to}
-                    to={item.to}
+                    key={item.id}
+                    to={item.path}
                     className={`px-4 py-3 rounded-full text-sm font-semibold transition-all ${
                       active
                         ? 'bg-sage text-white shadow-md'

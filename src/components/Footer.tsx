@@ -33,11 +33,11 @@ export function Footer() {
                   <span className="font-display font-bold text-xl text-white block leading-none">
                     {data.seo.siteName}
                   </span>
-                  <span className="text-xs text-sage-soft/80">SEO Expert in Delhi</span>
+                  <span className="text-xs text-sage-soft/80">{data.footer.brandSubtext}</span>
                 </div>
               </Link>
               <p className="text-sm text-cream/70 leading-relaxed max-w-sm">
-                Calm, durable organic growth strategy for Delhi NCR businesses and modern digital brands, grounded in clean technical SEO, local trust, and official Google guidance.
+                {data.footer.tagline}
               </p>
               <div className="flex items-center gap-3 mt-6">
                 <a
@@ -64,31 +64,13 @@ export function Footer() {
             <div className="md:col-span-3">
               <h3 className="font-display font-semibold text-white text-sm mb-4">Navigation</h3>
               <ul className="space-y-2.5 text-sm text-cream/70">
-                <li>
-                  <Link to="/" className="hover:text-white transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/blogs" className="hover:text-white transition-colors">
-                    Blogs & Google Updates
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="hover:text-white transition-colors">
-                    Contact Now
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/hire-me" className="hover:text-white transition-colors">
-                    Hire Me
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/tools" className="hover:text-white transition-colors">
-                    Tools I Use
-                  </Link>
-                </li>
+                {data.nav.items.map((item) => (
+                  <li key={item.id}>
+                    <Link to={item.path} className="hover:text-white transition-colors">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <Link to="/admin" className="hover:text-white transition-colors">
                     Admin & SEO Studio
@@ -123,7 +105,7 @@ export function Footer() {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/55">
             <p>© {year} {data.seo.siteName}. All rights reserved.</p>
-            <p>Demo portraits & placeholder metrics are easy to update inside the Admin Panel.</p>
+            <p>{data.footer.note}</p>
           </div>
         </div>
       </div>

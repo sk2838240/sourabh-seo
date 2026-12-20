@@ -8,6 +8,7 @@ import {
   Palette,
   Briefcase,
   MessageSquareQuote,
+  PanelTop,
   Inbox,
   Plus,
   Trash2,
@@ -37,7 +38,7 @@ import { getStoredWeb3FormsKey, storeWeb3FormsKey } from '../lib/formSubmit';
 import { livePosts } from '../lib/posts';
 import { stripHtml } from '../lib/sanitizeHtml';
 
-type AdminTab = 'overview' | 'content' | 'services' | 'blogs' | 'seo' | 'social' | 'leads';
+type AdminTab = 'overview' | 'content' | 'services' | 'blogs' | 'seo' | 'social' | 'navfooter' | 'leads';
 
 const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -46,6 +47,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
   { id: 'content', label: 'Site Content', icon: Palette },
   { id: 'services', label: 'Services', icon: Briefcase },
   { id: 'social', label: 'Reviews & FAQs', icon: MessageSquareQuote },
+  { id: 'navfooter', label: 'Nav & Footer', icon: PanelTop },
   { id: 'leads', label: 'Lead Delivery', icon: Inbox },
 ];
 
@@ -2081,6 +2083,158 @@ function AdminPanel() {
                   </ReorderableItem>
                 ))}
               </Reorder.Group>
+            </div>
+          </div>
+        )}
+
+        {/* TAB: NAV & FOOTER */}
+        {tab === 'navfooter' && (
+          <div className="space-y-6">
+            {/* Navigation bar */}
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display font-bold text-xl text-forest">Navigation Bar</h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSiteData((p) => ({
+                      ...p,
+                      nav: {
+                        ...p.nav,
+                        items: [
+                          ...p.nav.items,
+                          { id: `nav-${Date.now()}`, label: 'New Link', path: '/contact' },
+                        ],
+                      },
+                    }))
+                  }
+                  className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Nav Item
+                </button>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">
+                  Brand subtext (shown under the logo)
+                </label>
+                <input
+                  type="text"
+                  value={data.nav.brandSubtext}
+                  onChange={(e) =>
+                    updateSiteData((p) => ({ ...p, nav: { ...p.nav, brandSubtext: e.target.value } }))
+                  }
+                  className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                />
+              </div>
+              <Reorder.Group
+                as="div"
+                axis="y"
+                values={data.nav.items}
+                onReorder={(values) => updateSiteData((p) => ({ ...p, nav: { ...p.nav, items: values } }))}
+                className="space-y-2.5"
+              >
+                {data.nav.items.map((item) => (
+                  <ReorderableItem key={item.id} value={item}>
+                    {(grip) => (
+                      <div className="flex items-center gap-2 rounded-[1.5rem] bg-oat/55 border border-sage/10 p-2.5">
+                        {grip}
+                        <input
+                          type="text"
+                          value={item.label}
+                          onChange={(e) =>
+                            updateSiteData((p) => ({
+                              ...p,
+                              nav: {
+                                ...p.nav,
+                                items: p.nav.items.map((x) =>
+                                  x.id === item.id ? { ...x, label: e.target.value } : x
+                                ),
+                              },
+                            }))
+                          }
+                          className="flex-1 px-3.5 py-2 rounded-full text-sm font-semibold clay-input"
+                        />
+                        <input
+                          type="text"
+                          value={item.path}
+                          onChange={(e) =>
+                            updateSiteData((p) => ({
+                              ...p,
+                              nav: {
+                                ...p.nav,
+                                items: p.nav.items.map((x) =>
+                                  x.id === item.id ? { ...x, path: e.target.value } : x
+                                ),
+                              },
+                            }))
+                          }
+                          placeholder="/path"
+                          className="w-44 px-3.5 py-2 rounded-full text-xs font-mono clay-input"
+                        />
+                        <DeleteButton
+                          withText={false}
+                          small
+                          onConfirm={() =>
+                            updateSiteData((p) => ({
+                              ...p,
+                              nav: { ...p.nav, items: p.nav.items.filter((x) => x.id !== item.id) },
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
+                  </ReorderableItem>
+                ))}
+              </Reorder.Group>
+              <p className="text-[11px] text-stone">
+                Drag the grip to reorder. Paths must match site routes: /, /blogs, /tools, /tool/bulk-url-opener,
+                /contact, /hire-me. These links appear in both the navbar and the footer navigation.
+              </p>
+            </div>
+
+            {/* Footer */}
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-4">
+              <h2 className="font-display font-bold text-xl text-forest">Footer Section</h2>
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">
+                  Brand subtext (under the footer logo)
+                </label>
+                <input
+                  type="text"
+                  value={data.footer.brandSubtext}
+                  onChange={(e) =>
+                    updateSiteData((p) => ({ ...p, footer: { ...p.footer, brandSubtext: e.target.value } }))
+                  }
+                  className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">Brand tagline</label>
+                <textarea
+                  rows={3}
+                  value={data.footer.tagline}
+                  onChange={(e) =>
+                    updateSiteData((p) => ({ ...p, footer: { ...p.footer, tagline: e.target.value } }))
+                  }
+                  className="w-full px-4 py-3 rounded-[1.25rem] text-sm clay-input resize-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-stone mb-1">Bottom note</label>
+                <input
+                  type="text"
+                  value={data.footer.note}
+                  onChange={(e) =>
+                    updateSiteData((p) => ({ ...p, footer: { ...p.footer, note: e.target.value } }))
+                  }
+                  className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                />
+              </div>
+              <p className="text-[11px] text-stone">
+                Contact details (location, phone, email) are edited in the Site Content tab. The footer navigation
+                mirrors the navbar links above, plus the Admin shortcut. The copyright year updates automatically.
+              </p>
             </div>
           </div>
         )}
