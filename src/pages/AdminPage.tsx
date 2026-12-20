@@ -1010,6 +1010,44 @@ function AdminPanel() {
                   ))}
                 </div>
               </div>
+
+              {/* Publish / Export */}
+              <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-7 space-y-3">
+                <h2 className="font-display font-bold text-xl text-forest">Publish Your Edits</h2>
+                <p className="text-sm text-stone leading-relaxed">
+                  Admin edits save to this browser only. To publish them for all visitors and search engines, export
+                  the site data below and give the file to your developer, who will bake it into the site code and
+                  redeploy.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadFile(
+                        `sourabh-seo-site-data-${new Date().toISOString().slice(0, 10)}.json`,
+                        JSON.stringify(data, null, 2),
+                        'application/json'
+                      )
+                    }
+                    className="px-5 py-2.5 rounded-full clay-btn-primary text-white text-xs font-semibold inline-flex items-center gap-2"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Download Site Data (JSON)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('site-data-json', JSON.stringify(data, null, 2))}
+                    className="px-5 py-2.5 rounded-full clay-btn-secondary text-forest text-xs font-semibold inline-flex items-center gap-2"
+                  >
+                    {copiedKey === 'site-data-json' ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    {copiedKey === 'site-data-json' ? 'Copied' : 'Copy JSON'}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-4 space-y-6">
