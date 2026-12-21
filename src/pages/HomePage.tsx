@@ -175,7 +175,7 @@ export function HomePage() {
 
               {/* Floating Top Badge */}
               <motion.div
-                className="animate-soft-float absolute left-2 sm:-left-12 top-8 sm:top-14 z-20 px-3.5 py-2 rounded-full clay-card-static flex items-center gap-2 text-xs font-bold text-forest"
+                className="animate-soft-float absolute left-2 sm:-left-12 top-1 sm:top-14 z-20 px-3.5 py-2 rounded-full clay-card-static flex items-center gap-2 text-xs font-bold text-forest"
               >
                 <span className="w-6 h-6 rounded-full bg-terra-soft text-terra flex items-center justify-center">
                   <Sparkles className="w-3.5 h-3.5" />
