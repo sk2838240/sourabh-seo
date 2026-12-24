@@ -175,6 +175,367 @@ export const DEFAULT_SITE_DATA: SiteData = {
   ],
   "blogs": [
     {
+      "id": "blog-spam-recovery-checklist",
+      "slug": "recover-from-google-spam-update-delhi-checklist",
+      "title": "How to Recover from Google’s Spam Update: A Delhi Business Checklist",
+      "seoTitle": "Recover from Google’s Spam Update: Checklist | Sourabh SEO",
+      "metaDescription": "Hit by a Google spam update? Diagnose which pages lost rankings, clean manipulative signals, fix thin content, and track recovery with this Delhi-focused checklist.",
+      "focusKeyword": "google spam update recovery",
+      "metaKeywords": "",
+      "canonicalUrl": "",
+      "category": "Google Updates",
+      "date": "2027-01-26",
+      "updatedDate": "2027-01-26",
+      "readTime": "7 min read",
+      "author": "Sourabh SEO",
+      "featured": false,
+      "image": "/images/blog-spam-recovery-checklist.jpg",
+      "imageAlt": "SEO dashboard showing recovered organic rankings after an algorithm update",
+      "excerpt": "Spam updates hit sites with manipulative or thin signals hardest. This checklist walks through diagnosis, link cleanup, content consolidation, and patient recovery tracking.",
+      "tags": ["Spam Update", "Google Updates", "Link Spam", "SEO Recovery"],
+      "sections": [
+        {
+          "heading": "What Spam Updates Actually Target",
+          "paragraphs": [
+            "Google’s spam updates are algorithmic systems that classify pages violating its spam policies: link spam, scraped or thin affiliate content, keyword stuffing, hidden text, and malicious behavior. Unlike core updates, which re-evaluate overall helpfulness, spam updates aggressively downrank pages matching manipulative patterns — which is why some sites lose most of their organic traffic overnight while competitors stay flat.",
+            "The December 8–9, 2026 spam update was no different: it targeted automated manipulation at scale, hitting purchased links, doorway pages, and mass-produced thin content hardest. If your rankings dropped during an update window, the first job is figuring out whether you were caught by a spam classification, a core re-evaluation, or both — our <a href='/blogs/google-december-2026-spam-update-guide'>December 2026 spam update guide</a> lines up the exact timeline."
+          ],
+          "callout": "Key takeaway: diagnose before you fix. Every change you make should map to a specific loss pattern in Search Console, not to a guess."
+        },
+        {
+          "heading": "Diagnose: Which Pages and Queries Dropped",
+          "paragraphs": [
+            "Open Search Console, switch Performance to Compare, and set date ranges to the 28 days before and after the update window. Group the losses: concentrated on specific page types (service pages, blog, location pages) or spread site-wide? Cluster the lost queries too — branded queries dropping suggests authority loss, while non-brand drops point to content or link problems.",
+            "Also check Security & Manual Actions in Search Console. Algorithmic spam updates do not produce manual actions, but if you have one, that is a separate and actionable track. Export the affected page list to a spreadsheet; every fix in this checklist gets measured against that baseline."
+          ]
+        },
+        {
+          "heading": "Clean Your Link Profile",
+          "paragraphs": [
+            "Audit inbound links for the patterns spam updates punish: exact-match anchor text blasts, links from unrelated directories, private blog networks, and paid links without rel=sponsored. Remove or request removal where possible; for leftovers that cannot be removed, the disavow file is a last resort, not a first move.",
+            "Then rebuild the missing middle with genuine assets: local partnerships, industry associations, supplier pages, event coverage, and digital PR that earns links naturally. Delhi NCR businesses often underestimate local media and community links — for local queries they carry real weight."
+          ]
+        },
+        {
+          "heading": "Fix Content and Trust Signals",
+          "paragraphs": [
+            "Thin, overlapping, or doorway pages are the usual suspects. Consolidate duplicates into one strong page per intent — the <a href='/blogs/keyword-cannibalization-find-fix-30-minutes'>keyword cannibalization routine</a> covers this in 30 minutes — and delete or merge pages that exist only to catch variations of one query.",
+            "For pages worth keeping, add what algorithms and users alike reward: original data, real photos, transparent pricing, firsthand experience, named authors with credentials, and clear contact information. E-E-A-T signals are cheap to add and expensive to ignore after a spam update."
+          ]
+        },
+        {
+          "heading": "Track Recovery Patiently",
+          "paragraphs": [
+            "There is no reconsideration request for algorithmic spam updates — the next update is the judge. Set a rhythm: check the affected page cluster’s impressions, clicks, and average position every two weeks, log every change with its date, and resist rewriting everything at once.",
+            "Most recoveries show up as gradual impression return over one or two update cycles. If a cluster shows zero improvement after two full cycles, revisit the diagnosis — the problem is usually links you missed or content that is still thin relative to what now ranks. Run a <a href='/tool/free-seo-audit-tool'>free SEO audit</a> on recovered pages to confirm the on-page basics stayed clean."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central: Spam Policies",
+          "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+        },
+        {
+          "label": "Google Search Central: Algorithm Updates",
+          "url": "https://developers.google.com/search/updates"
+        }
+      ],
+      "status": "published",
+      "scheduledDate": "2027-01-26"
+    },
+    {
+      "id": "blog-gbp-delhi-ncr",
+      "slug": "google-business-profile-optimization-delhi-ncr",
+      "title": "Google Business Profile Optimization for Delhi NCR: Complete Guide",
+      "seoTitle": "Google Business Profile Guide for Delhi NCR | Sourabh SEO",
+      "metaDescription": "Rank in Google Maps across Delhi, Gurugram, and Noida: a complete Google Business Profile optimization guide covering categories, reviews, posts, photos, and NAP.",
+      "focusKeyword": "google business profile optimization",
+      "metaKeywords": "",
+      "canonicalUrl": "",
+      "category": "Local SEO",
+      "date": "2027-01-19",
+      "updatedDate": "2027-01-19",
+      "readTime": "8 min read",
+      "author": "Sourabh SEO",
+      "featured": false,
+      "image": "/images/blog-gbp-delhi.jpg",
+      "imageAlt": "Shop owner updating a Google Business Profile on a phone outside a Delhi store",
+      "excerpt": "The map pack decides who gets called. This guide covers every Google Business Profile lever — categories, reviews, posts, photos, and NAP consistency — for Delhi NCR businesses.",
+      "tags": ["Local SEO", "Google Business Profile", "Delhi NCR", "Maps Rankings"],
+      "sections": [
+        {
+          "heading": "Why GBP Decides Local Rankings",
+          "paragraphs": [
+            "For most local searches, the map pack captures the majority of clicks before organic results even appear. Google ranks local results on three factors: relevance (how well your profile matches the query), distance (how close you are to the searcher), and prominence (how well-known your business is). You cannot change distance, but relevance and prominence are almost entirely within your control.",
+            "The Google Business Profile is where all three factors live. An unclaimed or half-filled profile is invisible; a complete, active, review-rich profile competes for the top three slots even against larger competitors with physical stores closer to the searcher."
+          ]
+        },
+        {
+          "heading": "Profile Foundations Done Right",
+          "paragraphs": [
+            "Start with the NAP trifecta: name, address, and phone number must match exactly across your website, profile, and every directory. Then pick categories with precision — one primary category that names your core service, plus secondary categories for everything else you genuinely offer. Overly broad primary categories dilute relevance.",
+            "Fill every section: services with descriptions, products where relevant, hours (including special hours for festivals and closures), accessibility details, and an appointment link if you take bookings. The business description should read naturally to a human, mention your locality once or twice, and never stuff keywords."
+          ],
+          "callout": "Foundations check: verified status, exact NAP match, precise primary category, complete services list, and current hours — do these before touching anything else."
+        },
+        {
+          "heading": "Reviews: Your Prominence Engine",
+          "paragraphs": [
+            "Review velocity, rating, and recency drive prominence more than any other signal. A business receiving five fresh reviews a month will out-rank one with fifty reviews from three years ago. Build a compliant habit: ask at the moment of success (after delivery, after a completed project), send the direct review link via WhatsApp or SMS, and never incentivize reviews.",
+            "Respond to every review within a few days. Thank-you replies that naturally mention your service and locality — “Glad we could help with your AC repair in Saket” — reinforce relevance without keyword stuffing. Answer negative reviews calmly, factually, and offline-where-possible; future customers read responses more often than they read the reviews."
+          ]
+        },
+        {
+          "heading": "Photos, Posts, and Q&A",
+          "paragraphs": [
+            "Fresh, real photos signal an active business: storefront, team, interior, completed work. Add new photos monthly rather than a one-time dump of fifty. Google Business Profile posts (offers, updates, events) expire from view quickly, so a weekly post habit keeps the profile feeling alive — and post links give you a trackable click source.",
+            "Seed the Q&A section with the five questions customers actually ask (pricing range, area served, booking process, payment options, warranty) and answer them yourself with links to the relevant website pages. Unanswered third-party questions still appear on your profile — monitor and respond."
+          ]
+        },
+        {
+          "heading": "Delhi NCR Specifics",
+          "paragraphs": [
+            "The NCR is not one market. Delhi, Gurugram, Noida, and Faridabad each have distinct search behaviors, and businesses serving multiple areas should configure service areas carefully and build suburb-level landing pages on the website — the <a href='/blogs/local-seo-expert-guide-delhi-ncr-2027'>Delhi NCR local SEO guide</a> covers that architecture in depth.",
+            "Indian citation consistency matters too: JustDial, Sulekha, IndiaMART, and Yellow Pages listings should carry the same NAP as your profile. Bilingual content (English + Hindi) increasingly influences relevance for local queries in NCR — at minimum, respond to reviews in the language they were written."
+          ]
+        },
+        {
+          "heading": "Track What Works",
+          "paragraphs": [
+            "GBP performance insights show calls, direction requests, website clicks, and booking actions — the metrics that actually pay rent. Tag your profile’s website link with a UTM parameter so organic map traffic is separable in analytics, and re-check category and service rankings monthly with a rank tracker or manual incognito checks from different NCR localities.",
+            "Local SEO compounds slowly and then suddenly. Businesses that publish weekly, collect reviews systematically, and keep NAP clean typically see map pack movement within one to two quarters — and see competitors who stop, slip."
+          ],
+          "callout": "Need help setting up GBP or a full local SEO strategy for Delhi NCR? The Hire Me page has packages, or connect on LinkedIn for a quick question."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google Business Profile Help Center",
+          "url": "https://support.google.com/business/"
+        },
+        {
+          "label": "Google Search Console Help",
+          "url": "https://support.google.com/webmasters/"
+        }
+      ],
+      "status": "published",
+      "scheduledDate": "2027-01-19"
+    },
+    {
+      "id": "blog-ai-search-citations",
+      "slug": "ai-search-optimization-get-cited-chatgpt-perplexity",
+      "title": "AI Search Optimization: Get Cited by ChatGPT, Perplexity & AI Overviews",
+      "seoTitle": "AI Search Optimization: Get Cited by AI Engines | Sourabh SEO",
+      "metaDescription": "Learn how AI Overviews, ChatGPT, and Perplexity pick sources, and the practical steps to earn citations: answer-first content, schema, llms.txt, and proof.",
+      "focusKeyword": "ai search optimization",
+      "metaKeywords": "",
+      "canonicalUrl": "",
+      "category": "AI Search",
+      "date": "2027-01-12",
+      "updatedDate": "2027-01-12",
+      "readTime": "7 min read",
+      "author": "Sourabh SEO",
+      "featured": false,
+      "image": "/images/blog-ai-search-citations.jpg",
+      "imageAlt": "Person reading AI-generated search answers with cited source links on a screen",
+      "excerpt": "AI engines now answer questions directly — and they cite a short list of sources. Here is how those citations are chosen and how to make your site one of them.",
+      "tags": ["AI Search", "AEO", "GEO", "llms.txt", "AI Overviews"],
+      "sections": [
+        {
+          "heading": "AI Search Is Now a Real Referral Channel",
+          "paragraphs": [
+            "Google’s AI Overviews now appear on a large share of commercial and informational queries, while ChatGPT search, Perplexity, and Copilot answer questions with linked sources. For many topics, users never leave the AI interface — the only visibility that matters is being one of the cited sources.",
+            "This changes the goal from “rank #1 and earn the click” to “be retrievable, be quotable, be cited.” Citations also transfer trust: a link from an AI answer inside a ChatGPT or Perplexity response is becoming a brand-awareness channel comparable to traditional search, and unlike ads, it persists."
+          ]
+        },
+        {
+          "heading": "How AI Engines Choose Who to Cite",
+          "paragraphs": [
+            "Google is explicit that there is no separate AI index: AI Overviews draw on the same crawling, indexing, and ranking systems as regular Search, layered with retrieval of passage-level content. Foundational SEO — indexable pages, helpful content, strong E-E-A-T — remains the entry ticket, exactly as its official <a href='https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'>AI optimization guide</a> states.",
+            "Independent engines like Perplexity and ChatGPT retrieve via their own crawlers plus search APIs, then favor pages that are easy to extract from: clear structure, self-contained passages, fresh dates, and authoritative signals. In practice, one rule covers both worlds: make every section answerable in isolation."
+          ],
+          "callout": "Rule of thumb: if an AI engine quotes your paragraph without context and it still makes sense, you are citation-ready."
+        },
+        {
+          "heading": "The Citation-Ready Content Playbook",
+          "paragraphs": [
+            "Lead with the answer: put a direct, complete response in the first 60 words under each heading, then expand with evidence. Use question-form headings that match real prompts, keep paragraphs under 120 words, and define terms inline. AI retrieval chunks content — dense walls of text lose to clean Q&A structure.",
+            "Then add what retrieval cannot fake: original data, dated statistics with sources, firsthand experience (“we tested”, “in our Delhi NCR audits”), named authors with credentials, and visible update dates. Freshness matters disproportionately in AI answers — update key pages on a schedule and say so on the page."
+          ]
+        },
+        {
+          "heading": "Technical Readiness: Schema, llms.txt, Crawler Access",
+          "paragraphs": [
+            "Structured data helps engines parse entities and claims: Article schema for guides, FAQPage for question sections, LocalBusiness or Person for authority signals. The <a href='/tools'>free tools hub</a> includes a JSON-LD schema generator that builds valid blocks without hand-writing JSON.",
+            "Two newer levers: llms.txt — a plain-markdown site summary at your root that AI crawlers can read cheaply (this very site ships one at /llms.txt) — and a deliberate robots.txt policy for AI crawlers like GPTBot and PerplexityBot. Allowing them maximizes citation chances; blocking them protects content. Make the choice consciously, not by default."
+          ]
+        },
+        {
+          "heading": "Measure What Matters",
+          "paragraphs": [
+            "Track AI referrals in analytics: segments for chatgpt.com, perplexity.ai, and copilot.microsoft.com referrers show whether citations convert to visits. Add a recurring habit of asking major AI engines your money questions (“best SEO expert in Delhi”, “recover from spam update”) and logging whether your brand or site appears.",
+            "In Search Console, watch for query patterns that look like natural-language prompts and for impressions on pages that feed AI answers. Our deeper <a href='/blogs/ai-overviews-aeo-geo-still-seo-2026'>AI Overviews, AEO & GEO guide</a> covers the measurement stack in more detail."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central: Optimizing for Generative AI Features",
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+        },
+        {
+          "label": "The llms.txt Standard",
+          "url": "https://llmstxt.org/"
+        }
+      ],
+      "status": "published",
+      "scheduledDate": "2027-01-12"
+    },
+    {
+      "id": "blog-audit-checklist",
+      "slug": "technical-seo-audit-checklist-40-checks",
+      "title": "Technical SEO Audit Checklist: 40+ Checks Before You Publish",
+      "seoTitle": "Technical SEO Audit Checklist: 40+ Checks | Sourabh SEO",
+      "metaDescription": "A practical 40+ point technical SEO audit checklist covering indexing, on-page signals, schema, mobile, and Core Web Vitals — with free tools to run it fast.",
+      "focusKeyword": "technical seo audit checklist",
+      "metaKeywords": "",
+      "canonicalUrl": "",
+      "category": "Technical SEO",
+      "date": "2027-01-05",
+      "updatedDate": "2027-01-05",
+      "readTime": "7 min read",
+      "author": "Sourabh SEO",
+      "featured": false,
+      "image": "/images/blog-audit-checklist.jpg",
+      "imageAlt": "Printed SEO audit checklist with a pen beside a laptop showing search analytics",
+      "excerpt": "Most ranking drops come from overlooked technical basics. Work through these 40+ checks — grouped into indexing, on-page, structured data, and performance — before every major publish.",
+      "tags": ["Technical SEO", "SEO Audit", "Checklist", "Core Web Vitals"],
+      "sections": [
+        {
+          "heading": "Why a Checklist Beats Memory",
+          "paragraphs": [
+            "Technical SEO failures are boring and repetitive: a stale noindex left from staging, a canonical pointing at the wrong variant, an image gallery without alt text. Experts miss them too — not from lack of knowledge, but from lack of a system. A written checklist turns memory into process.",
+            "Run the checklist at three moments: before major publishes, before migrations or redesigns, and as a quarterly health pass. The groups below follow the order an audit actually happens in — crawling first, then content signals, then structured data, then performance."
+          ]
+        },
+        {
+          "heading": "Indexing & Crawlability (Checks 1–10)",
+          "paragraphs": [
+            "1. robots.txt allows what should be indexed and blocks only what should not. 2. An XML sitemap exists, is valid, and is referenced in robots.txt. 3. No accidental noindex tags on pages meant to rank. 4. Every indexable page has exactly one canonical, and canonicals point to the preferred URL. 5. Important pages are reachable within three clicks from the homepage.",
+            "6. No orphan pages (zero internal links) unless intentional. 7. Consistent URL structure (trailing slashes, www vs non-www, http vs https). 8. No redirect chains longer than one hop. 9. Status codes correct: 200 for keepers, 301 for permanent moves, 410/404 for gone content. 10. Search Console coverage reports show no unexplained exclusions."
+          ]
+        },
+        {
+          "heading": "On-Page & Metadata (Checks 11–24)",
+          "paragraphs": [
+            "11. Titles 30–65 characters with the primary intent up front. 12. Meta descriptions 110–170 characters, unique per page. 13. Exactly one H1 per page, matching the title’s intent. 14. Logical H2/H3 hierarchy with no skipped levels. 15. Primary keyword naturally present in title, H1, first 100 words, and at least one heading. 16. No keyword stuffing or exact-match repetition.",
+            "17. Every image has meaningful alt text. 18. Images compressed and served in modern formats. 19. At least three contextual internal links per page with descriptive anchors. 20. Anchor text varied, not exact-match repeated. 21. Breadcrumbs or clear navigation hierarchy. 22. Mobile viewport meta present. 23. lang attribute set. 24. Favicon and touch icons present."
+          ]
+        },
+        {
+          "heading": "Structured Data & Social Tags (Checks 25–32)",
+          "paragraphs": [
+            "25. JSON-LD (not deprecated formats) for the page’s entity type: Article, FAQPage, LocalBusiness, Product, or Breadcrumb. 26. Schema validates without errors in the Rich Results Test. 27. Required properties present for the chosen type. 28. Structured data matches visible content (no markup-only claims). 29. Organization and Person schema consistent sitewide. 30. Open Graph title, description, and image present with a 1200×630 image. 31. Twitter card declared. 32. hreflang implemented correctly on multilingual sites (see our <a href='/tool/hreflang-tag-generator'>hreflang generator</a>)."
+          ]
+        },
+        {
+          "heading": "Performance & Core Web Vitals (Checks 33–40+)",
+          "paragraphs": [
+            "33. LCP under 2.5s on real mobile connections. 34. INP under 200ms — audit heavy JavaScript and third-party scripts. 35. CLS under 0.1 — reserve space for images, embeds, and fonts. 36. Fonts use display=swap and preconnect. 37. Above-the-fold images preloaded; the rest lazy-loaded. 38. Caching and compression enabled (Brotli/gzip, long-lived static assets). 39. No render-blocking scripts in the head without need. 40. HTTPS everywhere with a valid certificate.",
+            "Run the free <a href='/tool/free-seo-audit-tool'>SEO audit tool</a> on your key pages, check Core Web Vitals in Search Console’s field data, and validate speeds with PageSpeed Insights. Anything green in the lab but red in the field means real-user problems — usually third-party scripts."
+          ],
+          "callout": "The whole checklist is runnable free: audit tool, HTML analyzer, keyword density checker, robots.txt analyzer, and schema generator all live on the tools page."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central: Essentials",
+          "url": "https://developers.google.com/search/docs/essentials"
+        },
+        {
+          "label": "Google Rich Results Test",
+          "url": "https://search.google.com/test/rich-results"
+        },
+        {
+          "label": "PageSpeed Insights",
+          "url": "https://pagespeed.web.dev/"
+        }
+      ],
+      "status": "published",
+      "scheduledDate": "2027-01-05"
+    },
+    {
+      "id": "blog-cannibalization-fix",
+      "slug": "keyword-cannibalization-find-fix-30-minutes",
+      "title": "Keyword Cannibalization: How to Find & Fix It in 30 Minutes",
+      "seoTitle": "Keyword Cannibalization: Find & Fix in 30 Minutes | Sourabh SEO",
+      "metaDescription": "Multiple pages of yours ranking for the same keyword? Find and fix keyword cannibalization in 30 minutes with this practical guide and a free checker tool.",
+      "focusKeyword": "keyword cannibalization",
+      "metaKeywords": "",
+      "canonicalUrl": "",
+      "category": "Technical SEO",
+      "date": "2026-12-29",
+      "updatedDate": "2026-12-29",
+      "readTime": "6 min read",
+      "author": "Sourabh SEO",
+      "featured": false,
+      "image": "/images/blog-cannibalization.jpg",
+      "imageAlt": "SEO analyst comparing overlapping search results for one keyword on two screens",
+      "excerpt": "When two or more of your pages chase the same query, Google splits the clicks and neither page wins. Here is the 30-minute routine to find every collision and fix it cleanly.",
+      "tags": ["Keyword Cannibalization", "Search Console", "Content Consolidation", "On-Page SEO"],
+      "sections": [
+        {
+          "heading": "What Keyword Cannibalization Actually Is",
+          "paragraphs": [
+            "Keyword cannibalization happens when multiple pages on your site target the same query. Instead of one strong page ranking at the top, Google splits impressions between two or three mediocre ones. The symptoms are distinctive: positions bouncing between page 1 and page 2, clicks dropping while total impressions look fine, and two URLs appearing for the same search.",
+            "It is not always a problem — big sites intentionally let different pages serve different intents for overlapping queries. It becomes a problem when the pages genuinely compete: same intent, same target keyword, no clear winner. That is what this routine finds and fixes."
+          ],
+          "callout": "Symptom checklist: one query, two-plus URLs in Search Console, unstable average position, split clicks. All four together means a real collision."
+        },
+        {
+          "heading": "Find Every Collision in 10 Minutes",
+          "paragraphs": [
+            "Manual method: in Search Console, open Performance, filter by a money query, and look at the Pages column — if two or more of your URLs appear for the same query with meaningful impressions, that is a candidate collision. Repeat for your top 20 queries.",
+            "Faster method: export your page-and-query data (via the Search Console API or your rank tracker) and run it through the free <a href='/tool/keyword-cannibalization-checker'>keyword cannibalization checker</a>. It groups every keyword by competing pages, flags severity by position and click overlap, and runs entirely in your browser — the CSV never leaves your device."
+          ]
+        },
+        {
+          "heading": "Decide: Consolidate, Redirect, or Differentiate",
+          "paragraphs": [
+            "Same intent, overlapping pages: consolidate. Merge the best sections of the weaker page into the stronger one (keep the URL with better rankings and backlinks), then 301-redirect the weaker URL to the winner. Google’s own guidance on <a href='https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls'>consolidating duplicate URLs</a> supports exactly this.",
+            "Different intents, overlapping keywords: differentiate. Rewrite the weaker page to target a genuinely distinct query — a guide vs a service page, a comparison vs a how-to — and update its title, H1, and metadata so the two pages stop competing. Only delete content when it adds nothing; deletion is the last resort, not the first."
+          ]
+        },
+        {
+          "heading": "Execute the Fix Safely",
+          "paragraphs": [
+            "The order matters: publish the merged content first, wait for it to be recrawled (request indexing in Search Console if the page is important), then add the 301 redirect. Update internal links sitewide so they point at the winner — anchors pointing at the redirect waste crawl equity and confuse relevance.",
+            "Finally, clean the loser’s metadata: if any trace of the page survives in sitemaps, related-post widgets, or schema, remove it. Then monitor the winning URL in Search Console for two to four weeks: impressions should consolidate, average position should stabilize, and clicks should recover toward the pre-cannibalization level."
+          ]
+        },
+        {
+          "heading": "Prevent the Next Collision",
+          "paragraphs": [
+            "Most cannibalization is born at content-planning time. Keep a simple keyword map — one primary keyword per page, one intent per URL — and check it before every writing sprint. When two team members propose overlapping pages, the map settles the argument in seconds.",
+            "Re-check quarterly: rankings drift, old pages get repurposed, and new content repeats old targets without anyone noticing. A 30-minute pass through the free checker each quarter keeps the map honest. For local businesses juggling suburb pages and service pages, the <a href='/blogs/local-seo-expert-guide-delhi-ncr-2027'>Delhi NCR local SEO guide</a> covers how to structure location and service pages so they complement instead of compete."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Google Search Central: Consolidate Duplicate URLs",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+        },
+        {
+          "label": "Google Search Central: Creating Helpful Content",
+          "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+        }
+      ],
+      "status": "published",
+      "scheduledDate": "2026-12-29"
+    },
+    {
       "id": "blog-dec-2026-core",
       "slug": "google-december-2026-core-update-analysis-recovery",
       "title": "Google’s December 2026 Core Update: What Happened & How to Recover",
