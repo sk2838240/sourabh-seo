@@ -943,7 +943,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     "twitterHandle": "",
     "robotsIndex": true,
     "robotsFollow": true,
-    "googleVerification": "",
+    "googleVerification": "4k4t4fec-Jx19_EDNRXBeFtXftxbDIpzFbcX94PxR2E",
     "bingVerification": "",
     "schemaEnabled": true,
     "schemaBusinessType": "ProfessionalService",
