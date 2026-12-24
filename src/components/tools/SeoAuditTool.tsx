@@ -36,6 +36,28 @@ async function loadPageHtml(target: string): Promise<{ html: string; via: string
     if (!res.ok) throw new Error(`The server responded with HTTP ${res.status}.`);
     return { html: await res.text(), via: 'Fetched directly' };
   }
+
+  // Primary: our own server-side fetcher on Vercel (no CORS restrictions, no third-party dependency)
+  let serverMessage: string | null = null;
+  try {
+    const res = await fetchWithTimeout(`/api/fetch-page?url=${encodeURIComponent(target)}`, 20000);
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const json = await res.json().catch(() => null);
+      if (json && json.ok && json.html) {
+        const redirected = json.finalUrl && json.finalUrl !== target;
+        return {
+          html: json.html,
+          via: redirected ? `Fetched via site server (${json.finalUrl})` : 'Fetched via site server',
+        };
+      }
+      if (json && json.message) serverMessage = json.message;
+    }
+  } catch {
+    // /api does not exist in local dev; fall through to public proxies
+  }
+
+  // Fallback: public reader proxies (useful in local development)
   const proxies = [
     { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`, name: 'a public reader proxy' },
     { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`, name: 'a backup proxy' },
@@ -50,7 +72,8 @@ async function loadPageHtml(target: string): Promise<{ html: string; via: string
       // try the next proxy
     }
   }
-  throw new Error('FETCH_FAILED');
+
+  throw new Error(serverMessage || 'FETCH_FAILED');
 }
 
 function runAudit(html: string, targetUrl: string, via: string): AuditResult {
@@ -228,14 +251,12 @@ export function SeoAuditTool() {
       runOnHtml(html, target, via);
     } catch (err) {
       const message = err instanceof Error ? err.message : 'FETCH_FAILED';
-      if (message === 'FETCH_FAILED') {
-        setPasteMode(true);
-        setError(
-          'Could not fetch that page automatically (some sites block cross-origin requests). Paste the page HTML below instead — or use the On-Page HTML Analyzer on the tools page.'
-        );
-      } else {
-        setError(message);
-      }
+      setPasteMode(true);
+      setError(
+        message === 'FETCH_FAILED'
+          ? 'Could not fetch that page automatically (some sites block automated readers). Paste the page HTML below instead — right-click the page, View Source, then Ctrl+A and Ctrl+C.'
+          : `${message} If it keeps failing, paste the page HTML below instead.`
+      );
     } finally {
       setLoading(false);
     }
