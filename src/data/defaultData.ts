@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-20T15:40:00.000Z",
+  "publishedAt": "2026-12-24T17:00:00.000Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -938,7 +938,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     "defaultTitle": "Sourabh SEO, SEO Expert in Delhi",
     "defaultMetaDescription": "Partner with Sourabh SEO, an experienced SEO Expert in Delhi specializing in technical SEO, local Delhi NCR rankings, AI Overview readiness, and algorithm recovery.",
     "metaKeywords": "seo expert in delhi, sourabh seo, delhi ncr seo consultant, local seo delhi, technical seo india, google december 2026 core update, seo recovery audit",
-    "baseUrl": "https://sourabh-seo.vercel.app",
+    "baseUrl": "https://sourabhseo.in",
     "ogImage": "/images/og-card.png",
     "twitterHandle": "",
     "robotsIndex": true,

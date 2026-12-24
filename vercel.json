@@ -5,6 +5,20 @@
       "maxDuration": 15
     }
   },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "sourabh-seo.vercel.app" }],
+      "destination": "https://sourabhseo.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.sourabhseo.in" }],
+      "destination": "https://sourabhseo.in/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/|images/|favicon\\.svg|robots\\.txt|sitemap\\.xml|vite\\.svg).*)",
