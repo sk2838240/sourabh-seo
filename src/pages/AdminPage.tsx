@@ -721,6 +721,7 @@ function AdminPanel() {
       '/tool/og-tags-generator',
       '/tool/keyword-cannibalization-checker',
       '/tool/hreflang-tag-generator',
+      '/tool/free-seo-audit-tool',
     ];
     const blogUrls = livePosts(data.blogs).map((b) => ({
       loc: `${base}/blogs/${b.slug}`,
@@ -1545,7 +1546,7 @@ function AdminPanel() {
               <div className="rounded-[2rem] clay-card-static p-5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display font-bold text-sm text-forest">
-                    Dynamic sitemap.xml ({livePosts(data.blogs).length + 9} URLs)
+                    Dynamic sitemap.xml ({livePosts(data.blogs).length + 10} URLs)
                   </h3>
                   <button
                     type="button"

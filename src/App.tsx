@@ -27,6 +27,9 @@ const KeywordCannibalizationPage = lazy(() =>
 const HreflangGeneratorPage = lazy(() =>
   import('./pages/HreflangGeneratorPage').then((m) => ({ default: m.HreflangGeneratorPage }))
 );
+const SeoAuditToolPage = lazy(() =>
+  import('./pages/SeoAuditToolPage').then((m) => ({ default: m.SeoAuditToolPage }))
+);
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const AdminLoginPage = lazy(() =>
   import('./pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
@@ -113,6 +116,7 @@ function AppShell() {
               <Route path="/tool/og-tags-generator" element={<OgTagsGeneratorPage />} />
               <Route path="/tool/keyword-cannibalization-checker" element={<KeywordCannibalizationPage />} />
               <Route path="/tool/hreflang-tag-generator" element={<HreflangGeneratorPage />} />
+              <Route path="/tool/free-seo-audit-tool" element={<SeoAuditToolPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/hire-me" element={<HireMePage />} />
                 <Route path="/admin/login" element={<AdminLoginPage />} />

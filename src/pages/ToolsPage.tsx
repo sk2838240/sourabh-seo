@@ -310,6 +310,26 @@ export function ToolsPage() {
               </Link>
             </div>
 
+            <div className="rounded-[2.25rem] clay-card-static p-6 sm:p-8 border-2 border-sage/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="inline-block text-[10px] font-bold px-2.5 py-1 rounded-full bg-terra-soft text-[#a04120] mb-2">
+                  New Tool
+                </span>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-forest">Free SEO Audit Tool</h3>
+                <p className="text-sm text-stone mt-1.5 max-w-xl">
+                  Enter any URL for an instant on-page SEO audit: 16 checks, a /100 score, and a prioritized fix list.
+                  No signup, runs in your browser.
+                </p>
+              </div>
+              <Link
+                to="/tool/free-seo-audit-tool"
+                className="px-6 py-3 rounded-full clay-btn-primary text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
+              >
+                Run a Free Audit
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
             <FreeToolCard
               title="SERP Snippet Previewer"
               desc="See exactly how your title and meta description will look in Google search results, on both desktop and mobile."

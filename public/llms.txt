@@ -1,0 +1,42 @@
+# Sourabh SEO
+
+> Personal website of Sourabh, a Strategic SEO Manager and SEO Expert based in Budh Vihar, New Delhi (110086), India, with 6+ years of experience leading multi-industry SEO campaigns across travel, real estate, healthcare, and affiliate niches. The site publishes calm, white-hat SEO guidance tied to official Google Search Central documentation, offers free browser-based SEO tools, and provides hiring information for SEO audits, local SEO retainers, and algorithm-recovery work.
+
+## About & Hiring
+
+- [Home](https://sourabh-seo.vercel.app/): Positioning, services overview, stats, testimonials, and FAQs
+- [Hire Me](https://sourabh-seo.vercel.app/hire-me): SEO packages and pricing (one-time deep audit and monthly growth retainer), engagement process, and project brief form
+- [Contact](https://sourabh-seo.vercel.app/contact): Contact form plus direct email, phone, WhatsApp, and LinkedIn channels
+
+## Blog: SEO Insights & Google Algorithm Updates
+
+- [Google December 2026 Core Update: Analysis & Recovery Checklist](https://sourabh-seo.vercel.app/blogs/google-december-2026-core-update-analysis-recovery): What the December 2026 core update changed and a practical recovery checklist for affected sites
+- [Google December 2026 Spam Update (Dec 8-9): Guide & Checklist](https://sourabh-seo.vercel.app/blogs/google-december-2026-spam-update-guide): How the December spam update targets manipulative signals and how to audit and recover a site
+- [Google Search Documentation Updates 2026: Key Changes](https://sourabh-seo.vercel.app/blogs/google-search-documentation-updates-2026-highlights): Summary of the important changes in Google's official Search documentation during 2026
+- [AI Overviews, AEO & GEO Guide 2026: Earning Citations](https://sourabh-seo.vercel.app/blogs/ai-overviews-aeo-geo-still-seo-2026): How AI Overviews, answer engine optimization, and generative engine optimization work, based on Google's official guidance
+- [Local SEO Expert Guide for Delhi NCR Businesses (2027)](https://sourabh-seo.vercel.app/blogs/local-seo-expert-guide-delhi-ncr-2027): Local SEO playbook for Delhi, Noida, and Gurugram businesses covering Google Business Profile, reviews, and local rankings
+
+## Free SEO Tools (run entirely in the browser, no signup)
+
+- [All Tools Hub](https://sourabh-seo.vercel.app/tools): Directory of every free tool plus the professional SEO stack used for client work
+- [Free SEO Audit Tool](https://sourabh-seo.vercel.app/tool/free-seo-audit-tool): Instant on-page SEO audit for any URL with a scored checklist of 15+ signals
+- [Bulk URL Opener](https://sourabh-seo.vercel.app/tool/bulk-url-opener): Open a pasted list of URLs in bulk in new tabs, with delay control
+- [OG Tags Generator](https://sourabh-seo.vercel.app/tool/og-tags-generator): Build Open Graph and Twitter card meta tags with a live social preview
+- [Keyword Cannibalization Checker](https://sourabh-seo.vercel.app/tool/keyword-cannibalization-checker): Upload a Search Console CSV to find keywords where multiple pages compete against each other; the CSV never leaves the browser
+- [Hreflang Tag Generator](https://sourabh-seo.vercel.app/tool/hreflang-tag-generator): Generate validated hreflang alternate language tags with x-default support
+- Inline tools on the [Tools Hub](https://sourabh-seo.vercel.app/tools): SERP Snippet Previewer, On-Page SEO HTML Analyzer, Keyword Density & Readability Checker, robots.txt Analyzer, JSON-LD Schema Generator, and Quick Utilities (slug generator, title/meta length checkers)
+
+## Services
+
+- Technical SEO audits (crawl issues, Core Web Vitals, schema, indexing)
+- Local SEO for Delhi NCR businesses (Google Business Profile, local rankings, reviews)
+- Google algorithm update recovery (core updates, spam updates)
+- AI search readiness (AI Overviews, AEO/GEO, structured data)
+- Content strategy and helpful-content optimization aligned with Google Search Central guidance
+
+## Contact
+
+- Email: sk2838240@gmail.com
+- Phone / WhatsApp: +91 87450 73100
+- LinkedIn: https://www.linkedin.com/in/sourabh-seo/
+- Location: Budh Vihar, New Delhi 110086, India
