@@ -280,12 +280,28 @@ function TestimonialAdminCard({ item, grip }: { item: TestimonialItem; grip: Rea
         />
         <DeleteButton withText={false} small onConfirm={() => deleteTestimonial(item.id)} />
       </div>
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          value={item.role || ''}
+          onChange={(e) => updateTestimonial(item.id, { role: e.target.value })}
+          placeholder="Role (e.g. SEO Executive)"
+          className="flex-1 px-3 py-1.5 rounded-full text-xs clay-input"
+        />
+        <input
+          type="text"
+          value={item.company || ''}
+          onChange={(e) => updateTestimonial(item.id, { company: e.target.value })}
+          placeholder="Company / relationship"
+          className="flex-1 px-3 py-1.5 rounded-full text-xs clay-input"
+        />
+      </div>
       <RichTextEditor
         compact
         minHeight={82}
         value={item.quote}
         onChange={(html) => updateTestimonial(item.id, { quote: html })}
-        placeholder="Client quote..."
+        placeholder="Recommendation quote..."
       />
     </div>
   );

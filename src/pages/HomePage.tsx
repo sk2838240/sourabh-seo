@@ -449,7 +449,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS (Placeholders clearly marked) */}
+      {/* TESTIMONIALS (LinkedIn colleague recommendations) */}
       <section className="py-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12">

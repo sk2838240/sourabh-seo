@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-24T17:00:00.000Z",
+  "publishedAt": "2026-12-25T00:45:00.000Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -870,28 +870,28 @@ export const DEFAULT_SITE_DATA: SiteData = {
   ],
   "testimonials": [
     {
-      "id": "test-1",
-      "name": "[Client Name Placeholder]",
-      "role": "Founder",
-      "company": "[Delhi Business Name]",
-      "quote": "Replace this placeholder with a real LinkedIn recommendation or client testimonial. Describe how Sourabh brought calm, clear SEO strategy and reliable communication.",
-      "metric": "[+XX% Organic Leads]"
+      "id": "rec-hitul",
+      "name": "Hitul Gaur",
+      "role": "SEO Executive",
+      "company": "Search Modifiers",
+      "quote": "Working with Sourabh sir has been a great learning experience. He has excellent industry knowledge, strong problem-solving skills, and a deep understanding of SEO, digital marketing, and development. I have learned many new skills under his guidance. His ability to understand challenges and find effective solutions makes him an excellent manager and mentor. I truly appreciate his guidance and support.",
+      "metric": "Same Team · Dec 2026"
     },
     {
-      "id": "test-2",
-      "name": "[Client Name Placeholder]",
-      "role": "Marketing Head",
-      "company": "[NCR Brand Name]",
-      "quote": "Another comfy placeholder card ready for editing inside the Admin Panel. Add real feedback on technical audits, local Delhi rankings, or algorithm recovery.",
-      "metric": "[Top 3 Local Pack]"
+      "id": "rec-abhishek",
+      "name": "Abhishek Sharma",
+      "role": "SEO Team Lead & Specialist",
+      "company": "Project Management & Growth Strategies",
+      "quote": "I had the opportunity to work with Sourabh, who was my team leader and played an important role in my professional growth. He taught me a lot about SEO and helped me build a strong understanding of different SEO strategies and techniques. What I appreciate most about him is his willingness to share knowledge, guide the team, and support others in improving their skills. His guidance helped me gain confidence and develop my SEO expertise. I’m grateful for his mentorship and the experience of working with him. I would highly recommend Sourabh to anyone looking for a knowledgeable, supportive, and dedicated team leader.",
+      "metric": "Direct Report · Dec 2026"
     },
     {
-      "id": "test-3",
-      "name": "[Client Name Placeholder]",
-      "role": "Co-Founder",
-      "company": "[SaaS / D2C Brand]",
-      "quote": "Swap this quote with a verified client review anytime. Everything updates live across the website and stays cleanly formatted.",
-      "metric": "[XX% Traffic Lift]"
+      "id": "rec-anjali",
+      "name": "Anjali Paswan",
+      "role": "Sr. Social Media Executive",
+      "company": "Marg ERP",
+      "quote": "I had the opportunity to work with Saurabh Sir at Digital Hikes as a junior team member. He is a highly professional, respectful, and supportive person who always maintained a positive working environment. What I appreciated most about working with him was his willingness to share knowledge, guide the team, and encourage learning. He always introduced me to new concepts and helped me improve my skills and professional understanding. It was a great learning experience working under his guidance. I truly appreciate his mentorship and would highly recommend him as a professional and a great team leader.",
+      "metric": "Digital Hikes Team · Dec 2026"
     }
   ],
   "faqs": [
@@ -1051,7 +1051,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     ],
     "blogsHeading": "Latest SEO guides & December 2026 analysis",
     "testimonialsHeading": "Built for long-term partnerships",
-    "testimonialsBadge": "Client Notes",
+    "testimonialsBadge": "Colleague Recommendations",
     "faqsHeading": "Questions clients ask before we begin",
     "finalCtaHeading": "Ready to build calm, compounding rankings in Delhi & beyond?",
     "finalCtaText": "Let's talk about your website, recent Google update impact, or long-term SEO roadmap. No pressure, just honest advice.",
