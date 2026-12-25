@@ -1,7 +1,7 @@
 import { SiteData } from '../types/site';
 
 export const DEFAULT_SITE_DATA: SiteData = {
-  "publishedAt": "2026-12-25T00:45:00.000Z",
+  "publishedAt": "2026-12-25T01:00:00.000Z",
   "hero": {
     "badge": "SEO Expert in Delhi · 6+ Years Experience",
     "headlineLine1": "Calm, Durable",
@@ -139,7 +139,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
         "December 2026 core & spam update check",
         "Top competitor & Delhi local gap analysis",
         "Video walkthrough & Q&A call",
-        "[Editable Deliverable Placeholder]"
+        "Prioritized 90-day action roadmap"
       ]
     },
     {
@@ -169,7 +169,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
         "Team training & SOP workshops",
         "Dedicated Slack/WhatsApp advisory channel",
         "Flexible milestone billing",
-        "[Editable Scope Placeholder]"
+        "Stakeholder-ready reporting & recommendations"
       ]
     }
   ],
@@ -917,8 +917,8 @@ export const DEFAULT_SITE_DATA: SiteData = {
     },
     {
       "id": "faq-5",
-      "question": "How do I replace the placeholder contact details, bio, and demo images?",
-      "answer": "Open the smooth, curvy Admin Panel from the navbar sliders icon or footer link and sign in. You can edit every text block, contact detail, blog post, FAQ, and global SEO field live, and configure lead delivery in the Lead Delivery tab."
+      "question": "Can I update the website content myself without a developer?",
+      "answer": "Yes. Open the Admin Panel from the navbar sliders icon or footer link and sign in. You can edit every text block, contact detail, blog post, FAQ, testimonial, and SEO field live, schedule future posts, and configure lead delivery — no developer needed."
     }
   ],
   "contact": {
