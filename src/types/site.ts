@@ -106,6 +106,7 @@ export interface GlobalSeoSettings {
   robotsIndex: boolean;
   robotsFollow: boolean;
   googleVerification: string;
+  ga4MeasurementId: string;
   bingVerification: string;
   schemaEnabled: boolean;
   schemaBusinessType: 'Person' | 'ProfessionalService' | 'LocalBusiness';

@@ -944,6 +944,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     "robotsIndex": true,
     "robotsFollow": true,
     "googleVerification": "4k4t4fec-Jx19_EDNRXBeFtXftxbDIpzFbcX94PxR2E",
+    "ga4MeasurementId": "",
     "bingVerification": "",
     "schemaEnabled": true,
     "schemaBusinessType": "ProfessionalService",

@@ -101,6 +101,30 @@ export function SeoHead({
       setMeta('msvalidate.01', seo.bingVerification.trim());
     }
 
+    const ga4Id = seo.ga4MeasurementId.trim();
+    const ga4LoaderId = 'sourabh-seo-ga4-loader';
+    const ga4ConfigId = 'sourabh-seo-ga4-config';
+    const ga4Loader = document.getElementById(ga4LoaderId) as HTMLScriptElement | null;
+    const ga4Config = document.getElementById(ga4ConfigId) as HTMLScriptElement | null;
+    if (ga4Id) {
+      if (!ga4Loader) {
+        const loader = document.createElement('script');
+        loader.id = ga4LoaderId;
+        loader.async = true;
+        loader.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+        document.head.appendChild(loader);
+      }
+      if (!ga4Config) {
+        const config = document.createElement('script');
+        config.id = ga4ConfigId;
+        config.textContent = `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', ${JSON.stringify(ga4Id)});`;
+        document.head.appendChild(config);
+      }
+    } else {
+      ga4Loader?.remove();
+      ga4Config?.remove();
+    }
+
     const scriptId = 'sourabh-seo-jsonld';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (seo.schemaEnabled) {

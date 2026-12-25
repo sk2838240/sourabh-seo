@@ -1367,6 +1367,27 @@ function AdminPanel() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-forest mb-1.5">
+                      GA4 Measurement ID (Analytics)
+                    </label>
+                    <input
+                      type="text"
+                      value={data.seo.ga4MeasurementId}
+                      onChange={(e) =>
+                        updateSiteData((p) => ({
+                          ...p,
+                          seo: { ...p.seo, ga4MeasurementId: e.target.value },
+                        }))
+                      }
+                      placeholder="G-XXXXXXXXXX"
+                      className="w-full px-4 py-2.5 rounded-full text-sm clay-input"
+                    />
+                    <p className="text-[11px] text-stone mt-1.5">
+                      Find it in GA4 → Admin → Data display → Data Sources. The tracking tag ships on every page once
+                      you save and Publish.
+                    </p>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-forest mb-1.5">
                       Bing Webmaster Verification Token
                     </label>
                     <input
