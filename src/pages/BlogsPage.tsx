@@ -112,6 +112,8 @@ export function BlogsPage() {
                   <img
                     src={blog.image}
                     alt={blog.imageAlt}
+                    width={1200}
+                    height={750}
                     className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/92 backdrop-blur-sm text-sage-deep text-[11px] font-bold shadow-sm">

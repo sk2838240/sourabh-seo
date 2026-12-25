@@ -169,6 +169,8 @@ export function HomePage() {
                 <img
                   src={data.hero.portraitImage}
                   alt={data.hero.portraitAlt}
+                  width={800}
+                  height={1000}
                   className="relative z-10 w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(27,38,33,0.18)]"
                 />
               </div>
@@ -237,6 +239,8 @@ export function HomePage() {
               <img
                 src={data.about.image}
                 alt={data.about.imageAlt}
+                width={1200}
+                height={900}
                 className="relative z-10 w-full h-auto object-contain drop-shadow-[0_20px_28px_rgba(27,38,33,0.18)]"
               />
             </div>
@@ -409,6 +413,8 @@ export function HomePage() {
                   <img
                     src={blog.image}
                     alt={blog.imageAlt}
+                    width={1200}
+                    height={750}
                     className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-sage-deep text-[11px] font-bold shadow-sm">

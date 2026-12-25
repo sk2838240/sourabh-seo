@@ -39,7 +39,7 @@ export function Navbar() {
             aria-label={`${data.seo.siteName} Home`}
           >
             <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(47,102,82,0.55)] group-hover:scale-105 transition-transform overflow-hidden">
-              <img src="/images/fav.png" alt="" className="w-6 h-6 object-contain" />
+              <img src="/images/fav.png" alt="" width={100} height={100} className="w-6 h-6 object-contain" />
             </div>
             <div className="leading-tight">
               <span className="font-display font-bold text-[15px] sm:text-base text-forest block tracking-tight">

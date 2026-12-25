@@ -18,7 +18,7 @@ export function Footer() {
             <div className="md:col-span-5">
               <Link to="/" className="inline-flex items-center gap-3 mb-4 group">
                 <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-lg overflow-hidden">
-                  <img src="/images/fav.png" alt="" className="w-7 h-7 object-contain" />
+                  <img src="/images/fav.png" alt="" width={100} height={100} className="w-7 h-7 object-contain" />
                 </div>
                 <div>
                   <span className="font-display font-bold text-xl text-white block leading-none">

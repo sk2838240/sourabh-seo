@@ -37,7 +37,7 @@ export function AdminLoginPage() {
       >
         <div className="flex flex-col items-center text-center mb-8">
           <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(47,102,82,0.6)] mb-4 overflow-hidden">
-            <img src="/images/fav.png" alt="" className="w-9 h-9 object-contain" />
+            <img src="/images/fav.png" alt="" width={100} height={100} className="w-9 h-9 object-contain" />
           </div>
           <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-forest">Admin Login</h1>
           <p className="text-sm text-stone mt-1.5">Sign in to manage the Sourabh SEO website content.</p>

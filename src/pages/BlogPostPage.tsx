@@ -146,6 +146,8 @@ export function BlogPostPage() {
                   <img
                     src={data.hero.portraitImage}
                     alt={post.author}
+                    width={800}
+                    height={1000}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -182,6 +184,8 @@ export function BlogPostPage() {
             <img
               src={post.image}
               alt={post.imageAlt}
+              width={1200}
+              height={750}
               className="w-full aspect-[16/9] object-cover rounded-[2rem]"
             />
           </div>
@@ -301,6 +305,8 @@ export function BlogPostPage() {
                     <img
                       src={data.about.image}
                       alt={`${post.author}, SEO Expert in Delhi`}
+                      width={1200}
+                      height={900}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -364,6 +370,8 @@ export function BlogPostPage() {
                   <img
                     src={r.image}
                     alt={r.imageAlt}
+                    width={1200}
+                    height={750}
                     className="w-24 h-24 rounded-[1.25rem] object-cover shrink-0"
                   />
                   <div>
