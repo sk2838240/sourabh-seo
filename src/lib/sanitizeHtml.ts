@@ -16,6 +16,7 @@ export function sanitizeHtml(input: string): string {
     'BUTTON',
     'META',
     'LINK',
+    'BASE',
   ]);
 
   const walk = (node: Element) => {
@@ -27,10 +28,16 @@ export function sanitizeHtml(input: string): string {
       }
       for (const attr of Array.from(child.attributes)) {
         const name = attr.name.toLowerCase();
-        const val = attr.value.trim().toLowerCase();
+        // Strip control characters before the scheme check: browsers ignore
+        // tabs/newlines inside URLs, so "jav&#x09;ascript:" must not slip through.
+        const cleaned = attr.value.trim().toLowerCase();
+        // eslint-disable-next-line no-control-regex -- intentional: control chars are the attack being blocked
+        const val = cleaned.replace(/[\u0000-\u001F\u007F]/g, '');
         if (name.startsWith('on')) {
           child.removeAttribute(attr.name);
-        } else if ((name === 'href' || name === 'src') && val.startsWith('javascript:')) {
+        } else if ((name === 'href' || name === 'src') && /^(javascript|vbscript):/.test(val)) {
+          child.removeAttribute(attr.name);
+        } else if (name === 'href' && val.startsWith('data:text/html')) {
           child.removeAttribute(attr.name);
         }
       }

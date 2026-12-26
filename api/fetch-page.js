@@ -4,6 +4,38 @@ const FETCH_TIMEOUT_MS = 12000;
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
+// SSRF guard: never fetch localhost, private ranges, link-local/metadata, or unusual hosts
+function isBlockedHost(hostname) {
+  const h = String(hostname || '').toLowerCase();
+  if (!h) return true;
+  if (
+    h === 'localhost' ||
+    h.endsWith('.localhost') ||
+    h.endsWith('.local') ||
+    h.endsWith('.internal') ||
+    h === 'metadata.google.internal' ||
+    h === '169.254.169.254' ||
+    h === '169.254.169.253'
+  ) {
+    return true;
+  }
+  if (h.includes(':')) {
+    // IPv6 literal: only allow global unicast space (2000::/3)
+    return !/^[23][0-9a-f]{0,3}:/.test(h);
+  }
+  const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false; // ordinary public hostname
+  const a = Number(m[1]);
+  const b = Number(m[2]);
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+  if (a >= 224) return true; // multicast/reserved
+  return false;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.status(405).json({ ok: false, message: 'Method not allowed.' });
@@ -20,6 +52,10 @@ export default async function handler(req, res) {
   }
   if (!/^https?:$/.test(target.protocol)) {
     res.status(400).json({ ok: false, message: 'Only http:// and https:// URLs can be fetched.' });
+    return;
+  }
+  if (isBlockedHost(target.hostname)) {
+    res.status(400).json({ ok: false, message: 'That host cannot be fetched.' });
     return;
   }
 

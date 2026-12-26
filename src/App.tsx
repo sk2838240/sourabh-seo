@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { ScrollPopup } from './components/ScrollPopup';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { BlogsPage } from './pages/BlogsPage';
 import { BlogPostPage } from './pages/BlogPostPage';
@@ -47,12 +48,24 @@ function RedirectManager() {
   const { data } = useSite();
   const location = useLocation();
   const navigate = useNavigate();
+  const redirectBurstRef = useRef<{ count: number; startedAt: number }>({ count: 0, startedAt: 0 });
 
   useEffect(() => {
     const normalize = (p: string) => (p.replace(/\/+$/, '') || '/').toLowerCase();
     const current = normalize(location.pathname);
     const rule = data.redirects.find((r) => normalize(r.from) === current);
     if (!rule || !rule.to.trim()) return;
+
+    // Loop guard: stop redirecting if more than 5 rule-based hops fire within 10s
+    const now = Date.now();
+    const burst = redirectBurstRef.current;
+    if (now - burst.startedAt > 10000) {
+      burst.count = 0;
+      burst.startedAt = now;
+    }
+    burst.count += 1;
+    if (burst.count > 5) return;
+
     const target = rule.to.trim();
     if (/^https?:\/\//i.test(target)) {
       window.location.replace(target);
@@ -141,7 +154,9 @@ export function App() {
   return (
     <SiteProvider>
       <BrowserRouter>
-        <AppShell />
+        <ErrorBoundary>
+          <AppShell />
+        </ErrorBoundary>
       </BrowserRouter>
     </SiteProvider>
   );

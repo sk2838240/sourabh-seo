@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   SiteData,
   SiteCopy,
@@ -135,11 +135,19 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isPopupResetTick, setIsPopupResetTick] = useState(0);
 
+  const quotaWarnedRef = useRef(false);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
-      // ignore storage quota errors
+      // Storage quota exceeded (usually large uploaded images): warn once per session
+      if (!quotaWarnedRef.current) {
+        quotaWarnedRef.current = true;
+        setToastMessage(
+          'Browser storage is full — recent changes may not persist. Remove an uploaded image to free space.'
+        );
+      }
     }
   }, [data]);
 
